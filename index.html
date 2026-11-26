@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,7 +8,11 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"
+        integrity="sha512-A7AYk1fGKX6S2SsHywmPkrnzTZHrgiVT7GcQkLGDe2ev0aWb8zejytzS8wjo7PGEXKqJOrjQ4oORtnimIRZBtw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 </head>
+
 <body>
     <!-- Navbar -->
     <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
@@ -90,33 +95,36 @@
         </div>
 
         <!-- Features -->
-        <div class="section">
+        <div class="section" data-aos="fade-up">
             <div class="container">
                 <div class="row">
                     <div class="col-md-3 col-sm-6">
                         <div class="feature-card">
-                            <div class="feature-icon"><i class="fas fa-shipping-fast"></i></div>
-                            <h5>Free Shipping</h5>
-                            <p>On all orders over $50</p>
+                            <div class="feature-icon"><img src="images/shipping.png" alt="Fast Shipping"></div>
+                                <div>
+                                    <h5>Free Shipping</h5>
+                                    <p>On all orders over $50</p>
+                                
+                            </div>
                         </div>
                     </div>
                     <div class="col-md-3 col-sm-6">
                         <div class="feature-card">
-                            <div class="feature-icon"><i class="fas fa-lock"></i></div>
+                            <div class="feature-icon"><img src="images/lock.png" alt="Fast Shipping"></div>
                             <h5>Secure Payment</h5>
                             <p>100% secure transactions</p>
                         </div>
                     </div>
                     <div class="col-md-3 col-sm-6">
                         <div class="feature-card">
-                            <div class="feature-icon"><i class="fas fa-undo"></i></div>
+                            <div class="feature-icon"><img src="images/return.png" alt="easy return"></div>
                             <h5>Easy Returns</h5>
                             <p>30-day return policy</p>
                         </div>
                     </div>
                     <div class="col-md-3 col-sm-6">
                         <div class="feature-card">
-                            <div class="feature-icon"><i class="fas fa-headset"></i></div>
+                            <div class="feature-icon"><img src="images/support.png" alt=""></div>
                             <h5>24/7 Support</h5>
                             <p>Dedicated support team</p>
                         </div>
@@ -201,15 +209,21 @@
                 <h1 class="section-title">About ShopHub</h1>
                 <div class="row align-items-center gap-4">
                     <div class="col-lg-6">
-                        <div class="about-image"><i class="fas fa-store"></i></div>
+                        <div class="about-image"><img src="images/about-img.jfif" alt=""></div>
                     </div>
                     <div class="col-lg-6">
                         <div class="about-text">
                             <h3 style="margin-bottom: 1.5rem; color: #333;">Who We Are</h3>
-                            <p>ShopHub is your premier destination for quality products and exceptional customer service. Founded in 2020, we've been dedicated to bringing you the best shopping experience possible.</p>
-                            <p style="margin: 1.5rem 0;">Our mission is to make online shopping easy, affordable, and enjoyable. We carefully curate our product selection to ensure every item meets our high standards of quality.</p>
-                            <p>With a team of passionate professionals, we're committed to your satisfaction every step of the way.</p>
-                            <button class="btn btn-primary-custom mt-3" onclick="showPage('contact')">Get In Touch</button>
+                            <p>ShopHub is your premier destination for quality products and exceptional customer
+                                service. Founded in 2020, we've been dedicated to bringing you the best shopping
+                                experience possible.</p>
+                            <p style="margin: 1.5rem 0;">Our mission is to make online shopping easy, affordable, and
+                                enjoyable. We carefully curate our product selection to ensure every item meets our high
+                                standards of quality.</p>
+                            <p>With a team of passionate professionals, we're committed to your satisfaction every step
+                                of the way.</p>
+                            <button class="btn btn-primary-custom mt-3" onclick="showPage('contact')">Get In
+                                Touch</button>
                         </div>
                     </div>
                 </div>
@@ -315,7 +329,8 @@
                                 <span>Total:</span>
                                 <span id="total">$0.00</span>
                             </div>
-                            <button class="btn btn-primary-custom w-100 mt-3" onclick="showPage('checkout')">Proceed to Checkout</button>
+                            <button class="btn btn-primary-custom w-100 mt-3" onclick="showPage('checkout')">Proceed to
+                                Checkout</button>
                         </div>
                     </div>
                 </div>
@@ -449,7 +464,8 @@
                         <label>Quantity:</label>
                         <div class="qty-control">
                             <button type="button" class="qty-btn" onclick="decreaseModalQty()">-</button>
-                            <input type="number" id="modalQuantity" value="1" min="1" style="width: 50px; text-align: center; border: 1px solid #ddd; border-radius: 5px;">
+                            <input type="number" id="modalQuantity" value="1" min="1"
+                                style="width: 50px; text-align: center; border: 1px solid #ddd; border-radius: 5px;">
                             <button type="button" class="qty-btn" onclick="increaseModalQty()">+</button>
                         </div>
                     </div>
@@ -489,7 +505,7 @@
                 </div>
                 <div class="col-md-3 footer-section">
                     <h5>Follow Us</h5>
-                    <div class="social-icons">
+                    <div class="social-icons footer-icons">
                         <a href="#"><i class="fab fa-facebook"></i></a>
                         <a href="#"><i class="fab fa-twitter"></i></a>
                         <a href="#"><i class="fab fa-instagram"></i></a>
@@ -507,36 +523,158 @@
     <script>
         // Product Database
         const products = [
-            { id: 1, name: 'Wireless Headphones', price: 89.99, category: 'electronics', rating: '⭐⭐⭐⭐⭐ (128)', image: '🎧', description: 'Premium wireless headphones with noise cancellation and 30-hour battery life.' },
-            { id: 2, name: 'Smart Watch', price: 199.99, category: 'electronics', rating: '⭐⭐⭐⭐⭐ (256)', image: '⌚', description: 'Feature-rich smartwatch with heart rate monitor and GPS tracking.' },
-            { id: 3, name: 'Designer Sunglasses', price: 149.99, category: 'fashion', rating: '⭐⭐⭐⭐ (94)', image: '😎', description: 'UV protection with stylish frame. Perfect for any occasion.' },
-            { id: 4, name: 'Running Shoes', price: 119.99, category: 'sports', rating: '⭐⭐⭐⭐⭐ (187)', image: '👟', description: 'Comfortable athletic shoes with advanced cushioning technology.' },
-            { id: 5, name: 'Home Organizer Set', price: 34.99, category: 'home', rating: '⭐⭐⭐⭐ (76)', image: '📦', description: 'Beautiful set of storage organizers for your home.' },
-            { id: 6, name: '4K Webcam', price: 129.99, category: 'electronics', rating: '⭐⭐⭐⭐⭐ (142)', image: '📹', description: 'Crystal clear 4K video for streaming and video calls.' },
-            { id: 7, name: 'Cotton T-Shirt', price: 24.99, category: 'fashion', rating: '⭐⭐⭐⭐ (203)', image: '👕', description: 'Premium quality cotton t-shirt in various colors.' },
-            { id: 8, name: 'Yoga Mat', price: 49.99, category: 'sports', rating: '⭐⭐⭐⭐⭐ (89)', image: '🧘', description: 'Non-slip yoga mat with carrying strap.' },
-            { id: 9, name: 'LED Lamp', price: 39.99, category: 'home', rating: '⭐⭐⭐⭐ (112)', image: '💡', description: 'Smart LED lamp with adjustable brightness.' },
-            { id: 10, name: 'Mechanical Keyboard', price: 159.99, category: 'electronics', rating: '⭐⭐⭐⭐⭐ (234)', image: '⌨️', description: 'Professional gaming keyboard with RGB lighting.' },
-            { id: 11, name: 'Denim Jeans', price: 79.99, category: 'fashion', rating: '⭐⭐⭐⭐ (167)', image: '👖', description: 'Comfortable and stylish denim jeans.' },
-            { id: 12, name: 'Dumbbells Set', price: 69.99, category: 'sports', rating: '⭐⭐⭐⭐⭐ (98)', image: '🏋️', description: 'Complete weight set for home training.' }
+            {
+                id: 1,
+                name: "Wireless Headphones",
+                price: 89.99,
+                category: "electronics",
+                rating: "⭐⭐⭐⭐⭐ (128)",
+                image: "images/headphones.jpg",
+                description: "Premium wireless headphones with noise cancellation and 30-hour battery life."
+            },
+            {
+                id: 2,
+                name: "Smart Watch",
+                price: 199.99,
+                category: "electronics",
+                rating: "⭐⭐⭐⭐⭐ (256)",
+                image: "images/smartwatch.png",
+                description: "Feature-rich smartwatch with heart rate monitor and GPS tracking."
+            },
+            {
+                id: 3,
+                name: "Designer Sunglasses",
+                price: 149.99,
+                category: "fashion",
+                rating: "⭐⭐⭐⭐ (94)",
+                image: "images/designerglasses.jpg",
+                description: "UV protection with stylish frame. Perfect for any occasion."
+            },
+            {
+                id: 4,
+                name: "Running Shoes",
+                price: 119.99,
+                category: "sports",
+                rating: "⭐⭐⭐⭐⭐ (187)",
+                image: "images/running-shoes.jpg",
+                description: "Comfortable athletic shoes with advanced cushioning technology."
+            },
+            {
+                id: 5,
+                name: "Home Organizer Set",
+                price: 34.99,
+                category: "home",
+                rating: "⭐⭐⭐⭐ (76)",
+                image: "images/home-organizer.jpg",
+                description: "Beautiful set of storage organizers for your home."
+            },
+            {
+                id: 6,
+                name: "4K Webcam",
+                price: 129.99,
+                category: "electronics",
+                rating: "⭐⭐⭐⭐⭐ (142)",
+                image: "images/webcam.jpg",
+                description: "Crystal clear 4K video for streaming and video calls."
+            },
+            {
+                id: 7,
+                name: "Cotton T-Shirt",
+                price: 24.99,
+                category: "fashion",
+                rating: "⭐⭐⭐⭐ (203)",
+                image: "images/tshirt.jpg",
+                description: "Premium quality cotton t-shirt in various colors."
+            },
+            {
+                id: 8,
+                name: "Yoga Mat",
+                price: 49.99,
+                category: "sports",
+                rating: "⭐⭐⭐⭐⭐ (89)",
+                image: "images/yoga-mat.jpg",
+                description: "Non-slip yoga mat with carrying strap."
+            },
+            {
+                id: 9,
+                name: "LED Lamp",
+                price: 39.99,
+                category: "home",
+                rating: "⭐⭐⭐⭐ (112)",
+                image: "images/led-lamp.jpg",
+                description: "Smart LED lamp with adjustable brightness."
+            },
+            {
+                id: 10,
+                name: "Mechanical Keyboard",
+                price: 159.99,
+                category: "electronics",
+                rating: "⭐⭐⭐⭐⭐ (234)",
+                image: "images/mechanical-keyboard.jpg",
+                description: "Professional gaming keyboard with RGB lighting."
+            },
+            {
+                id: 11,
+                name: "Denim Jeans",
+                price: 79.99,
+                category: "fashion",
+                rating: "⭐⭐⭐⭐ (167)",
+                image: "images/jeans.jpg",
+                description: "Comfortable and stylish denim jeans."
+            },
+            {
+                id: 12,
+                name: "Dumbbells Set",
+                price: 69.99,
+                category: "sports",
+                rating: "⭐⭐⭐⭐⭐ (98)",
+                image: "images/dumbbells.jpg",
+                description: "Complete weight set for home training."
+            }
         ];
+
 
         let cart = [];
         let currentModalProduct = null;
 
         // Initialize
-        document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('DOMContentLoaded', function () {
             displayFeaturedProducts();
             displayShopProducts();
+
+            // Keep the current page after browser reload.
+            const hashPage = window.location.hash.replace('#', '');
+            const initialPage = document.getElementById(hashPage) &&
+                document.getElementById(hashPage).classList.contains('page-section')
+                ? hashPage
+                : 'home';
+
+            showPage(initialPage, false);
         });
 
         // Page Navigation
-        function showPage(pageId) {
+        // updateHash = false is used only when restoring the page after reload.
+        function showPage(pageId, updateHash = true) {
+            const page = document.getElementById(pageId);
+
+            if (!page || !page.classList.contains('page-section')) {
+                pageId = 'home';
+            }
+
             document.querySelectorAll('.page-section').forEach(section => {
                 section.classList.remove('active');
             });
+
             document.getElementById(pageId).classList.add('active');
             window.scrollTo(0, 0);
+
+            if (updateHash) {
+                // A small delay lets links with href="#" finish their default action
+                // before we set the correct page hash.
+                setTimeout(() => {
+                    history.replaceState(null, '', '#' + pageId);
+                }, 0);
+            }
 
             if (pageId === 'cart') {
                 displayCart();
@@ -545,13 +683,25 @@
             }
         }
 
+        // Back/Forward browser buttons and direct hash changes.
+        window.addEventListener('hashchange', function () {
+            const pageId = window.location.hash.replace('#', '');
+            const page = document.getElementById(pageId);
+
+            if (page && page.classList.contains('page-section')) {
+                showPage(pageId, false);
+            }
+        });
+
         // Display Featured Products
         function displayFeaturedProducts() {
             const featured = products.slice(0, 6);
             const html = featured.map(product => `
                 <div class="col-md-6 col-lg-4">
                     <div class="product-card">
-                        <div class="product-image">${product.image}</div>
+                      <div class="product-image">
+    <img src="${product.image}" alt="${product.name}">
+</div>
                         <div class="product-info">
                             <div class="product-name">${product.name}</div>
                             <div class="product-rating">${product.rating}</div>
@@ -569,7 +719,9 @@
             const html = filtered.map(product => `
                 <div class="col-md-6 col-lg-4">
                     <div class="product-card">
-                        <div class="product-image">${product.image}</div>
+                        <div class="product-image">
+    <img src="${product.image}" alt="${product.name}">
+</div>
                         <div class="product-info">
                             <div class="product-name">${product.name}</div>
                             <div class="product-rating">${product.rating}</div>
@@ -586,7 +738,13 @@
         function openProductModal(productId) {
             currentModalProduct = products.find(p => p.id === productId);
             document.getElementById('modalProductName').textContent = currentModalProduct.name;
-            document.getElementById('modalProductImage').textContent = currentModalProduct.image;
+            document.getElementById('modalProductImage').innerHTML = `
+    <img 
+        src="${currentModalProduct.image}" 
+        alt="${currentModalProduct.name}"
+        onerror="this.src='images/placeholder.jpg'"
+    >
+`;
             document.getElementById('modalProductRating').textContent = currentModalProduct.rating;
             document.getElementById('modalProductPrice').textContent = '$' + currentModalProduct.price;
             document.getElementById('modalProductDescription').textContent = currentModalProduct.description;
@@ -743,7 +901,7 @@
         }
 
         // Filter & Search
-        document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('DOMContentLoaded', function () {
             document.getElementById('searchInput')?.addEventListener('input', applyFilters);
             document.getElementById('categoryFilter')?.addEventListener('change', applyFilters);
             document.getElementById('sortFilter')?.addEventListener('change', applyFilters);
@@ -811,6 +969,9 @@
 
         // Initialize cart count
         updateCartCount();
+
+
     </script>
 </body>
+
 </html>
