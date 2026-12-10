@@ -1,5 +1,7 @@
 # ShopHub — Ecommerce Frontend
 
+> **[View Live Demo](https://tayyabswati051-art.github.io/Ecommerce/)** · [Source Code](https://github.com/tayyabswati051-art/Ecommerce)
+
 A responsive, multi-section ecommerce storefront built with HTML, CSS, Bootstrap and vanilla JavaScript. The project demonstrates a customer-facing online shopping experience with a product catalogue, filtering, cart interactions and a simulated checkout flow.
 
 ## Features
