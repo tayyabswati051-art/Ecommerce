@@ -14,12 +14,11 @@
 </head>
 
 <body>
+    <div class="announcement-bar">COMPLIMENTARY DELIVERY ON ORDERS OVER $75 <span>·</span> THOUGHTFUL FINDS FOR EVERYDAY LIVING</div>
     <!-- Navbar -->
     <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
         <div class="container-fluid">
-            <a class="navbar-brand" href="#" onclick="showPage('home')">
-                <i class="fas fa-shopping-bag"></i> ShopHub
-            </a>
+            <a class="navbar-brand d-flex align-items-center" href="#" onclick="showPage('home')"><img src="images/shophub-mark.svg" class="brand-mark" alt=""><span>shop<span class="brand-word-accent">hub</span><small>THE EVERYDAY STORE</small></span></a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
@@ -66,7 +65,7 @@
                     <span>everyday favourites.</span>
                 </h1>
 
-                <p>Thoughtfully selected essentials, standout style and little upgrades that make everyday living better.</p>
+                <p>Good design, useful details and everyday essentials worth keeping. Discover considered pieces for the way you live.</p>
 
                 <div class="cta-container">
                     <button class="btn btn-primary-custom" onclick="showPage('shop')">
@@ -133,10 +132,11 @@
             </div>
         </div>
 
+        <section class="section category-section"><div class="container"><div class="section-kicker">A GOOD PLACE TO START</div><h2 class="section-title text-start">Find your kind of good</h2><p class="section-subtitle">Little upgrades for every part of your day.</p><div class="category-grid"><button class="category-tile category-tech" onclick="goToCategory('electronics')"><span>01 / TECH</span><strong>Everyday tech</strong></button><button class="category-tile category-style" onclick="goToCategory('fashion')"><span>02 / STYLE</span><strong>Wear it well</strong></button><button class="category-tile category-home" onclick="goToCategory('home')"><span>03 / HOME</span><strong>Make room for calm</strong></button><button class="category-tile category-active" onclick="goToCategory('sports')"><span>04 / MOVE</span><strong>Made to move</strong></button></div></div></section>
         <!-- Picked for you -->
         <div class="section section-featured">
             <div class="container">
-                <h2 class="section-title">Featured Products</h2>
+                <div class="section-kicker text-center">THE SHOPHUB SELECTION</div><h2 class="section-title">A few things we love</h2><p class="section-subtitle text-center">Customer favourites, chosen for quality, usefulness and everyday appeal.</p>
                 <div class="row g-4" id="featuredProducts"></div>
             </div>
         </div>
@@ -165,7 +165,7 @@
                         <li class="breadcrumb-item active">Shop</li>
                     </ol>
                 </nav>
-                <h1 class="section-title">Our Products</h1>
+                <div class="shop-intro"><div><div class="section-kicker">THE COMPLETE COLLECTION</div><h1 class="section-title text-start mb-2">Good finds, all in one place.</h1><p class="section-subtitle">Browse the pieces made to earn a place in your everyday.</p></div><div class="shop-count"><strong id="productCount">18</strong><span>curated finds</span></div></div>
 
                 <!-- Filters -->
                 <div class="row mb-4">
@@ -206,22 +206,17 @@
                         <li class="breadcrumb-item active">About</li>
                     </ol>
                 </nav>
-                <h1 class="section-title">About ShopHub</h1>
+                <div class="section-kicker">A LITTLE ABOUT US</div><h1 class="section-title text-start">Shopping should feel good.</h1>
                 <div class="row align-items-center gap-4">
                     <div class="col-lg-6">
                         <div class="about-image"><img src="images/about-img.jfif" alt=""></div>
                     </div>
                     <div class="col-lg-6">
                         <div class="about-text">
-                            <h3 style="margin-bottom: 1.5rem; color: #333;">Who We Are</h3>
-                            <p>ShopHub is your premier destination for quality products and exceptional customer
-                                service. Founded in 2020, we've been dedicated to bringing you the best shopping
-                                experience possible.</p>
-                            <p style="margin: 1.5rem 0;">Our mission is to make online shopping easy, affordable, and
-                                enjoyable. We carefully curate our product selection to ensure every item meets our high
-                                standards of quality.</p>
-                            <p>With a team of passionate professionals, we're committed to your satisfaction every step
-                                of the way.</p>
+                            <h3 style="margin-bottom:1.5rem;color:#263b32;">Less noise. Better finds.</h3>
+                            <p>ShopHub is built around a simple idea: the things we bring into our lives should be useful, thoughtfully chosen and a joy to own.</p>
+                            <p style="margin: 1.5rem 0;">We bring together everyday tech, easy-to-wear style, home comforts and active essentials in one considered collection. No endless scrolling — just a clearer way to discover something you'll love.</p>
+                            <p>We're a growing online store concept focused on a smooth shopping experience, helpful details and customer-first service.</p>
                             <button class="btn btn-primary-custom mt-3" onclick="showPage('contact')">Get In
                                 Touch</button>
                         </div>
@@ -241,7 +236,7 @@
                         <li class="breadcrumb-item active">Contact</li>
                     </ol>
                 </nav>
-                <h1 class="section-title">Contact Us</h1>
+                <div class="section-kicker">WE’RE HERE TO HELP</div><h1 class="section-title text-start">Let’s talk.</h1><p class="section-subtitle mb-5">Questions about a product or your order? Send us a note and we’ll be happy to help.</p>
                 <div class="row">
                     <div class="col-lg-6">
                         <form onsubmit="submitContactForm(event)" class="checkout-form">
@@ -305,7 +300,7 @@
                         <li class="breadcrumb-item active">Shopping Cart</li>
                     </ol>
                 </nav>
-                <h1 class="section-title">Shopping Cart</h1>
+                <div class="section-kicker">YOUR PICKS, IN ONE PLACE</div><h1 class="section-title text-start">Your shopping bag.</h1>
                 <div class="row">
                     <div class="col-lg-8">
                         <div class="cart-container" id="cartItems"></div>
@@ -348,7 +343,7 @@
                         <li class="breadcrumb-item active">Checkout</li>
                     </ol>
                 </nav>
-                <h1 class="section-title">Checkout</h1>
+                <div class="section-kicker">ALMOST YOURS</div><h1 class="section-title text-start">A smooth finish.</h1><p class="section-subtitle mb-4">This is a demo checkout. No real payment will be taken.</p>
                 <div class="row">
                     <div class="col-lg-8">
                         <form onsubmit="processCheckout(event)" class="checkout-form">
@@ -622,15 +617,13 @@
                 image: "images/jeans.jpg",
                 description: "Comfortable and stylish denim jeans."
             },
-            {
-                id: 12,
-                name: "Dumbbells Set",
-                price: 69.99,
-                category: "sports",
-                rating: "⭐⭐⭐⭐⭐ (98)",
-                image: "images/dumbbells.jpg",
-                description: "Complete weight set for home training."
-            }
+            {id:12,name:"Dumbbells Set",price:69.99,category:"sports",rating:"⭐⭐⭐⭐⭐ (98)",image:"images/dumbbells.jpg",description:"A practical home training set for strength sessions and everyday movement."},
+            {id:13,name:"Everyday Canvas Tote",price:32,category:"fashion",rating:"⭐⭐⭐⭐⭐ (64)",image:"https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=900&q=85",description:"A roomy, easy-carry tote for daily errands, work days and weekends."},
+            {id:14,name:"Minimal Ceramic Vase",price:28,category:"home",rating:"⭐⭐⭐⭐⭐ (51)",image:"https://images.unsplash.com/photo-1578500494198-246f612d3b3d?auto=format&fit=crop&w=900&q=85",description:"A sculptural ceramic accent for your space."},
+            {id:15,name:"Classic Travel Backpack",price:74,category:"fashion",rating:"⭐⭐⭐⭐⭐ (83)",image:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85",description:"A versatile everyday backpack with practical storage."},
+            {id:16,name:"Insulated Water Bottle",price:26,category:"sports",rating:"⭐⭐⭐⭐ (47)",image:"https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=900&q=85",description:"A reusable bottle for commutes, workouts and days on the go."},
+            {id:17,name:"Desk Table Lamp",price:58,category:"home",rating:"⭐⭐⭐⭐⭐ (39)",image:"https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=900&q=85",description:"A warm glow for reading corners and workspaces."},
+            {id:18,name:"Everyday Camera",price:249,category:"electronics",rating:"⭐⭐⭐⭐⭐ (72)",image:"https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=85",description:"A compact camera for trips and creative projects."}
         ];
 
 
@@ -693,47 +686,18 @@
             }
         });
 
-        // Display Featured Products
-        function displayFeaturedProducts() {
-            const featured = products.slice(0, 6);
-            const html = featured.map(product => `
-                <div class="col-md-6 col-lg-4">
-                    <div class="product-card">
-                      <div class="product-image">
-    <img src="${product.image}" alt="${product.name}">
-</div>
-                        <div class="product-info">
-                            <div class="product-name">${product.name}</div>
-                            <div class="product-rating">${product.rating}</div>
-                            <div class="product-price">$${product.price}</div>
-                            <button class="btn-add-cart" onclick="openProductModal(${product.id})">View Details</button>
-                        </div>
-                    </div>
-                </div>
-            `).join('');
-            document.getElementById('featuredProducts').innerHTML = html;
+        function productCard(product,index){
+            const badge=index===0?'<span class="product-badge">Bestseller</span>':(index===1?'<span class="product-badge product-badge-soft">Staff pick</span>':'');
+            return `<div class="col-6 col-lg-4 product-column"><article class="product-card"><div class="product-image">${badge}<button class="quick-view" onclick="openProductModal(${product.id})" aria-label="Quick view ${product.name}"><i class="far fa-eye"></i></button><img src="${product.image}" alt="${product.name}" loading="lazy" onerror="this.onerror=null;this.src='images/about-img.jfif';"></div><div class="product-info"><div class="product-meta"><span>${product.category}</span><span class="product-rating"><i class="fas fa-star"></i> ${product.rating.replace(/⭐/g,'').trim()}</span></div><div class="product-name">${product.name}</div><div class="product-bottom"><div class="product-price">$ ${product.price.toFixed(2)}</div><button class="add-icon-btn" onclick="addToCart(${product.id})" aria-label="Add ${product.name} to bag"><i class="fas fa-plus"></i></button></div></div></article></div>`;
         }
-
-        // Display Shop Products
-        function displayShopProducts(filtered = products) {
-            const html = filtered.map(product => `
-                <div class="col-md-6 col-lg-4">
-                    <div class="product-card">
-                        <div class="product-image">
-    <img src="${product.image}" alt="${product.name}">
-</div>
-                        <div class="product-info">
-                            <div class="product-name">${product.name}</div>
-                            <div class="product-rating">${product.rating}</div>
-                            <div class="product-price">$${product.price}</div>
-                            <button class="btn-add-cart" onclick="openProductModal(${product.id})">View Details</button>
-                        </div>
-                    </div>
-                </div>
-            `).join('');
-            document.getElementById('shopProducts').innerHTML = html;
+        function displayFeaturedProducts(){document.getElementById('featuredProducts').innerHTML=products.slice(0,6).map(productCard).join('');}
+        function displayShopProducts(filtered=products){
+            const grid=document.getElementById('shopProducts');
+            grid.innerHTML=filtered.length?filtered.map(productCard).join():'<div class="col-12"><div class="no-results"><i class="far fa-face-frown"></i><h3>No finds just yet</h3><p>Try another search or clear your filters.</p><button class="btn btn-primary-custom" onclick="clearFilters()">Reset collection</button></div></div>';
+            const count=document.getElementById('productCount');if(count)count.textContent=filtered.length;
         }
-
+        function goToCategory(category){showPage('shop');const el=document.getElementById('categoryFilter');if(el){el.value=category;applyFilters();}}
+        function clearFilters(){document.getElementById('searchInput').value='';document.getElementById('categoryFilter').value='';document.getElementById('sortFilter').value='';displayShopProducts(products);}
         // Product Modal
         function openProductModal(productId) {
             currentModalProduct = products.find(p => p.id === productId);
@@ -817,7 +781,7 @@
 
             const html = cart.map(item => `
                 <div class="cart-item">
-                    <div style="font-size: 2rem; margin-right: 1rem;">${item.image}</div>
+                    <div class="cart-item-thumb"><img src="${item.image}" alt="${item.name}" loading="lazy" onerror="this.onerror=null;this.src='images/about-img.jfif';"></div>
                     <div class="cart-item-info">
                         <div style="font-weight: 600; margin-bottom: 0.5rem;">${item.name}</div>
                         <div style="color: #999; font-size: 0.9rem;">$${item.price}</div>
@@ -912,7 +876,7 @@
 
             const search = document.getElementById('searchInput')?.value.toLowerCase() || '';
             if (search) {
-                filtered = filtered.filter(p => p.name.toLowerCase().includes(search));
+                filtered = filtered.filter(p => (p.name + ' ' + p.category + ' ' + p.description).toLowerCase().includes(search));
             }
 
             const category = document.getElementById('categoryFilter')?.value || '';
