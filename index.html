@@ -1,941 +1,546 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ShopHub | Curated Finds for Everyday Living</title>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"
-        integrity="sha512-A7AYk1fGKX6S2SsHywmPkrnzTZHrgiVT7GcQkLGDe2ev0aWb8zejytzS8wjo7PGEXKqJOrjQ4oORtnimIRZBtw=="
-        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1f3029">
+  <meta name="description" content="ShopHub — a thoughtfully curated edit of everyday tech, style, home and active essentials.">
+  <title>ShopHub — Thoughtful Finds for Everyday Living</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
-
 <body>
-    <div class="announcement-bar">COMPLIMENTARY DELIVERY ON ORDERS OVER $75 <span>·</span> THOUGHTFUL FINDS FOR EVERYDAY LIVING</div>
-    <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
-        <div class="container-fluid">
-            <a class="navbar-brand d-flex align-items-center" href="#" onclick="showPage('home')"><img src="images/shophub-mark.svg" class="brand-mark" alt=""><span>shop<span class="brand-word-accent">hub</span><small>THE EVERYDAY STORE</small></span></a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item">
-                        <a class="nav-link" href="#" onclick="showPage('home')">Home</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#" onclick="showPage('shop')">Shop</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#" onclick="showPage('about')">About</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#" onclick="showPage('contact')">Contact</a>
-                    </li>
-                    <li class="nav-item position-relative">
-                        <a class="nav-link" href="#" onclick="showPage('cart')">
-                            <i class="fas fa-shopping-cart"></i>
-                            <span class="cart-badge" id="cartCount">0</span>
-                        </a>
-                    </li>
-                </ul>
-            </div>
+  <div class="announcement-bar"><span>THE EVERYDAY EDIT</span><i class="fa-solid fa-circle"></i> Thoughtful finds, made easy <i class="fa-solid fa-circle"></i> Complimentary delivery over $75</div>
+  <header class="site-header">
+    <nav class="navbar navbar-expand-lg">
+      <div class="container">
+        <a class="navbar-brand brand-lockup" href="#home" onclick="showPage('home')">
+          <img src="images/shophub-mark.svg" alt="" class="brand-mark">
+          <span class="brand-name">shop<span>hub</span><small>THE EVERYDAY STORE</small></span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav mx-auto">
+            <li class="nav-item"><a class="nav-link" href="#home" onclick="showPage('home')">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="#shop" onclick="showPage('shop')">Shop</a></li>
+            <li class="nav-item"><a class="nav-link" href="#about" onclick="showPage('about')">Our story</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contact" onclick="showPage('contact')">Help & contact</a></li>
+          </ul>
+          <div class="nav-actions">
+            <button class="icon-button bag-button" type="button" onclick="showPage('cart')" aria-label="Open shopping bag"><i class="fa-solid fa-bag-shopping"></i><span id="cartCount" class="cart-count">0</span></button>
+          </div>
         </div>
+      </div>
     </nav>
+  </header>
 
-    <!-- HOME PAGE -->
-    <div id="home" class="page-section active">
-        <!-- Hero -->
-        <div class="hero">
-            <div class="shape shape-1"></div>
-            <div class="shape shape-2"></div>
-            <div class="shape shape-3"></div>
-
-            <div class="hero-content">
-                <div class="badge-animation">
-                    <i class="fas fa-star"></i> THE EVERYDAY EDIT · SHOPHUB
-                </div>
-
-                <h1>
-                    <span>Find your</span><br>
-                    <span>everyday favourites.</span>
-                </h1>
-
-                <p>Good design, useful details and everyday essentials worth keeping. Discover considered pieces for the way you live.</p>
-
-                <div class="cta-container">
-                    <button class="btn btn-primary-custom" onclick="showPage('shop')">
-                        <i class="fas fa-shopping-bag"></i> Explore the collection
-                    </button>
-                    <button class="btn btn-secondary-custom" onclick="showPage('about')">
-                        <i class="fas fa-info-circle"></i> Our story
-                    </button>
-                </div>
-
-                <div class="hero-stats">
-                    <div class="stat-item">
-                        <div class="stat-number">10K+</div>
-                        <div class="stat-label">Happy Customers</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-number">500+</div>
-                        <div class="stat-label">Products</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-number">24/7</div>
-                        <div class="stat-label">Support</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Features -->
-        <div class="section" data-aos="fade-up">
-            <div class="container">
-                <div class="row">
-                    <div class="col-md-3 col-sm-6">
-                        <div class="feature-card">
-                            <div class="feature-icon"><img src="images/shipping.png" alt="Fast Shipping"></div>
-                                <div>
-                                    <h5>Free Shipping</h5>
-                                    <p>On all orders over $50</p>
-                                
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-3 col-sm-6">
-                        <div class="feature-card">
-                            <div class="feature-icon"><img src="images/lock.png" alt="Fast Shipping"></div>
-                            <h5>Secure Payment</h5>
-                            <p>100% secure transactions</p>
-                        </div>
-                    </div>
-                    <div class="col-md-3 col-sm-6">
-                        <div class="feature-card">
-                            <div class="feature-icon"><img src="images/return.png" alt="easy return"></div>
-                            <h5>Easy Returns</h5>
-                            <p>30-day return policy</p>
-                        </div>
-                    </div>
-                    <div class="col-md-3 col-sm-6">
-                        <div class="feature-card">
-                            <div class="feature-icon"><img src="images/support.png" alt=""></div>
-                            <h5>24/7 Support</h5>
-                            <p>Dedicated support team</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <section class="section category-section"><div class="container"><div class="section-kicker">A GOOD PLACE TO START</div><h2 class="section-title text-start">Find your kind of good</h2><p class="section-subtitle">Little upgrades for every part of your day.</p><div class="category-grid"><button class="category-tile category-tech" onclick="goToCategory('electronics')"><span>01 / TECH</span><strong>Everyday tech</strong></button><button class="category-tile category-style" onclick="goToCategory('fashion')"><span>02 / STYLE</span><strong>Wear it well</strong></button><button class="category-tile category-home" onclick="goToCategory('home')"><span>03 / HOME</span><strong>Make room for calm</strong></button><button class="category-tile category-active" onclick="goToCategory('sports')"><span>04 / MOVE</span><strong>Made to move</strong></button></div></div></section>
-        <!-- Picked for you -->
-        <div class="section section-featured">
-            <div class="container">
-                <div class="section-kicker text-center">THE SHOPHUB SELECTION</div><h2 class="section-title">A few things we love</h2><p class="section-subtitle text-center">Customer favourites, chosen for quality, usefulness and everyday appeal.</p>
-                <div class="row g-4" id="featuredProducts"></div>
-            </div>
-        </div>
-
-        <!-- Newsletter -->
-        <div class="container mt-5">
-            <div class="newsletter">
-                <div class="container">
-                    <h3 style="margin-bottom: 2rem;">A little something for your inbox</h3>
-                    <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
-                        <input type="email" placeholder="Enter your email" required>
-                        <button type="submit">Join the list</button>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- SHOP PAGE -->
-    <div id="shop" class="page-section">
-        <div class="section">
-            <div class="container">
-                <nav aria-label="breadcrumb">
-                    <ol class="breadcrumb">
-                        <li class="breadcrumb-item"><a href="#" onclick="showPage('home')">Home</a></li>
-                        <li class="breadcrumb-item active">Shop</li>
-                    </ol>
-                </nav>
-                <div class="shop-intro"><div><div class="section-kicker">THE COMPLETE COLLECTION</div><h1 class="section-title text-start mb-2">Good finds, all in one place.</h1><p class="section-subtitle">Browse the pieces made to earn a place in your everyday.</p></div><div class="shop-count"><strong id="productCount">18</strong><span>curated finds</span></div></div>
-
-                <!-- Filters -->
-                <div class="row mb-4">
-                    <div class="col-md-4">
-                        <input type="text" class="form-control" placeholder="Search products..." id="searchInput">
-                    </div>
-                    <div class="col-md-4">
-                        <select class="form-control" id="categoryFilter">
-                            <option value="">All Categories</option>
-                            <option value="electronics">Electronics</option>
-                            <option value="fashion">Fashion</option>
-                            <option value="home">Home</option>
-                            <option value="sports">Sports</option>
-                        </select>
-                    </div>
-                    <div class="col-md-4">
-                        <select class="form-control" id="sortFilter">
-                            <option value="">Sort By</option>
-                            <option value="price-low">Price: Low to High</option>
-                            <option value="price-high">Price: High to Low</option>
-                            <option value="rating">Highest Rated</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div class="row g-4" id="shopProducts"></div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ABOUT PAGE -->
-    <div id="about" class="page-section">
-        <div class="section about-section">
-            <div class="container">
-                <nav aria-label="breadcrumb">
-                    <ol class="breadcrumb">
-                        <li class="breadcrumb-item"><a href="#" onclick="showPage('home')">Home</a></li>
-                        <li class="breadcrumb-item active">About</li>
-                    </ol>
-                </nav>
-                <div class="section-kicker">A LITTLE ABOUT US</div><h1 class="section-title text-start">Shopping should feel good.</h1>
-                <div class="row align-items-center gap-4">
-                    <div class="col-lg-6">
-                        <div class="about-image"><img src="images/about-img.jfif" alt=""></div>
-                    </div>
-                    <div class="col-lg-6">
-                        <div class="about-text">
-                            <h3 style="margin-bottom:1.5rem;color:#263b32;">Less noise. Better finds.</h3>
-                            <p>ShopHub is built around a simple idea: the things we bring into our lives should be useful, thoughtfully chosen and a joy to own.</p>
-                            <p style="margin: 1.5rem 0;">We bring together everyday tech, easy-to-wear style, home comforts and active essentials in one considered collection. No endless scrolling — just a clearer way to discover something you'll love.</p>
-                            <p>We're a growing online store concept focused on a smooth shopping experience, helpful details and customer-first service.</p>
-                            <button class="btn btn-primary-custom mt-3" onclick="showPage('contact')">Get In
-                                Touch</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- CONTACT PAGE -->
-    <div id="contact" class="page-section">
-        <div class="section">
-            <div class="container">
-                <nav aria-label="breadcrumb">
-                    <ol class="breadcrumb">
-                        <li class="breadcrumb-item"><a href="#" onclick="showPage('home')">Home</a></li>
-                        <li class="breadcrumb-item active">Contact</li>
-                    </ol>
-                </nav>
-                <div class="section-kicker">WE’RE HERE TO HELP</div><h1 class="section-title text-start">Let’s talk.</h1><p class="section-subtitle mb-5">Questions about a product or your order? Send us a note and we’ll be happy to help.</p>
-                <div class="row">
-                    <div class="col-lg-6">
-                        <form onsubmit="submitContactForm(event)" class="checkout-form">
-                            <div class="form-group">
-                                <label>Full Name</label>
-                                <input type="text" class="form-control" required>
-                            </div>
-                            <div class="form-group">
-                                <label>Email Address</label>
-                                <input type="email" class="form-control" required>
-                            </div>
-                            <div class="form-group">
-                                <label>Subject</label>
-                                <input type="text" class="form-control" required>
-                            </div>
-                            <div class="form-group">
-                                <label>Message</label>
-                                <textarea class="form-control" rows="5" required></textarea>
-                            </div>
-                            <button type="submit" class="btn btn-primary-custom w-100">Send Message</button>
-                        </form>
-                    </div>
-                    <div class="col-lg-6">
-                        <div style="padding: 2rem;">
-                            <h4 style="margin-bottom: 2rem; color: #333;">Get In Touch</h4>
-                            <div style="margin-bottom: 2rem;">
-                                <h5 style="color: #667eea;"><i class="fas fa-map-marker-alt"></i> Address</h5>
-                                <p>Online store · No physical retail location</p>
-                            </div>
-                            <div style="margin-bottom: 2rem;">
-                                <h5 style="color: #667eea;"><i class="fas fa-phone"></i> Phone</h5>
-                                <p>Please use the contact form</p>
-                            </div>
-                            <div style="margin-bottom: 2rem;">
-                                <h5 style="color: #667eea;"><i class="fas fa-envelope"></i> Email</h5>
-                                <p>hello@shophub.example</p>
-                            </div>
-                            <div>
-                                <h5 style="color: #667eea; margin-bottom: 1rem;">Follow Us</h5>
-                                <div class="social-icons">
-                                    <a href="#"><i class="fab fa-facebook"></i></a>
-                                    <a href="#"><i class="fab fa-twitter"></i></a>
-                                    <a href="#"><i class="fab fa-instagram"></i></a>
-                                    <a href="#"><i class="fab fa-linkedin"></i></a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- CART PAGE -->
-    <div id="cart" class="page-section">
-        <div class="section">
-            <div class="container">
-                <nav aria-label="breadcrumb">
-                    <ol class="breadcrumb">
-                        <li class="breadcrumb-item"><a href="#" onclick="showPage('home')">Home</a></li>
-                        <li class="breadcrumb-item active">Shopping Cart</li>
-                    </ol>
-                </nav>
-                <div class="section-kicker">YOUR PICKS, IN ONE PLACE</div><h1 class="section-title text-start">Your shopping bag.</h1>
-                <div class="row">
-                    <div class="col-lg-8">
-                        <div class="cart-container" id="cartItems"></div>
-                    </div>
-                    <div class="col-lg-4">
-                        <div class="order-summary">
-                            <h4 style="margin-bottom: 2rem; color: #333;">Order Summary</h4>
-                            <div class="summary-row">
-                                <span>Subtotal:</span>
-                                <span id="subtotal">$0.00</span>
-                            </div>
-                            <div class="summary-row">
-                                <span>Shipping:</span>
-                                <span id="shipping">Free</span>
-                            </div>
-                            <div class="summary-row">
-                                <span>Tax:</span>
-                                <span id="tax">$0.00</span>
-                            </div>
-                            <div class="summary-row summary-total">
-                                <span>Total:</span>
-                                <span id="total">$0.00</span>
-                            </div>
-                            <button class="btn btn-primary-custom w-100 mt-3" onclick="showPage('checkout')">Proceed to
-                                Checkout</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- CHECKOUT PAGE -->
-    <div id="checkout" class="page-section">
-        <div class="section">
-            <div class="container">
-                <nav aria-label="breadcrumb">
-                    <ol class="breadcrumb">
-                        <li class="breadcrumb-item"><a href="#" onclick="showPage('cart')">Cart</a></li>
-                        <li class="breadcrumb-item active">Checkout</li>
-                    </ol>
-                </nav>
-                <div class="section-kicker">ALMOST YOURS</div><h1 class="section-title text-start">A smooth finish.</h1><p class="section-subtitle mb-4">This is a demo checkout. No real payment will be taken.</p>
-                <div class="row">
-                    <div class="col-lg-8">
-                        <form onsubmit="processCheckout(event)" class="checkout-form">
-                            <h4 style="margin-bottom: 1.5rem; color: #333;">Billing Address</h4>
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label>First Name</label>
-                                        <input type="text" class="form-control" required>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label>Last Name</label>
-                                        <input type="text" class="form-control" required>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="form-group">
-                                <label>Email Address</label>
-                                <input type="email" class="form-control" required>
-                            </div>
-                            <div class="form-group">
-                                <label>Address</label>
-                                <input type="text" class="form-control" required>
-                            </div>
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label>City</label>
-                                        <input type="text" class="form-control" required>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label>State</label>
-                                        <input type="text" class="form-control" required>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label>ZIP Code</label>
-                                        <input type="text" class="form-control" required>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label>Country</label>
-                                        <input type="text" class="form-control" value="United States" required>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <h4 style="margin: 2rem 0 1.5rem; color: #333;">Payment Method</h4>
-                            <div class="form-group">
-                                <label>Card Number</label>
-                                <input type="text" class="form-control" placeholder="1234 5678 9012 3456" required>
-                            </div>
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label>Expiry Date</label>
-                                        <input type="text" class="form-control" placeholder="MM/YY" required>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label>CVV</label>
-                                        <input type="text" class="form-control" placeholder="123" required>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="form-check mt-3 mb-3">
-                                <input class="form-check-input" type="checkbox" id="agreeTerms" required>
-                                <label class="form-check-label" for="agreeTerms">
-                                    I agree to the terms and conditions
-                                </label>
-                            </div>
-
-                            <button type="submit" class="btn btn-primary-custom w-100">Complete Purchase</button>
-                        </form>
-                    </div>
-                    <div class="col-lg-4">
-                        <div class="order-summary">
-                            <h4 style="margin-bottom: 2rem; color: #333;">Order Summary</h4>
-                            <div id="checkoutSummary"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Product Detail Modal -->
-    <div class="modal fade" id="productModal" tabindex="-1">
-        <div class="modal-dialog modal-lg">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="modalProductName">Product Name</h5>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
-                </div>
-                <div class="modal-body">
-                    <div class="product-detail-image" id="modalProductImage"></div>
-                    <div style="margin-bottom: 1rem;">
-                        <div class="product-rating mb-2" id="modalProductRating"></div>
-                        <div class="product-price" id="modalProductPrice"></div>
-                    </div>
-                    <p id="modalProductDescription" style="color: #666; margin-bottom: 1.5rem;"></p>
-                    <div class="form-group">
-                        <label>Quantity:</label>
-                        <div class="qty-control">
-                            <button type="button" class="qty-btn" onclick="decreaseModalQty()">-</button>
-                            <input type="number" id="modalQuantity" value="1" min="1"
-                                style="width: 50px; text-align: center; border: 1px solid #ddd; border-radius: 5px;">
-                            <button type="button" class="qty-btn" onclick="increaseModalQty()">+</button>
-                        </div>
-                    </div>
-                    <button class="btn btn-primary-custom w-100" onclick="addToCartFromModal()">
-                        <i class="fas fa-shopping-cart"></i> Add to Cart
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Footer -->
-    <footer>
+  <main>
+    <section id="home" class="page-section active">
+      <div class="hero-wrap">
         <div class="container">
-            <div class="row">
-                <div class="col-md-3 footer-section">
-                    <h5>About ShopHub</h5>
-                    <p>Your trusted online shopping destination for quality products and excellent service.</p>
-                </div>
-                <div class="col-md-3 footer-section">
-                    <h5>Quick Links</h5>
-                    <ul>
-                        <li><a href="#" onclick="showPage('home')">Home</a></li>
-                        <li><a href="#" onclick="showPage('shop')">Shop</a></li>
-                        <li><a href="#" onclick="showPage('about')">About</a></li>
-                        <li><a href="#" onclick="showPage('contact')">Contact</a></li>
-                    </ul>
-                </div>
-                <div class="col-md-3 footer-section">
-                    <h5>Support</h5>
-                    <ul>
-                        <li><a href="#">FAQ</a></li>
-                        <li><a href="#">Shipping Info</a></li>
-                        <li><a href="#">Returns</a></li>
-                        <li><a href="#">Privacy Policy</a></li>
-                    </ul>
-                </div>
-                <div class="col-md-3 footer-section">
-                    <h5>Follow Us</h5>
-                    <div class="social-icons footer-icons">
-                        <a href="#"><i class="fab fa-facebook"></i></a>
-                        <a href="#"><i class="fab fa-twitter"></i></a>
-                        <a href="#"><i class="fab fa-instagram"></i></a>
-                        <a href="#"><i class="fab fa-youtube"></i></a>
-                    </div>
-                </div>
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <div class="eyebrow"><span class="eyebrow-line"></span> A MORE CONSIDERED WAY TO SHOP</div>
+              <h1>Good things.<br><em>Everyday living.</em></h1>
+              <p class="hero-lede">A thoughtful edit of useful, well-designed finds for your space, your style and everything in between.</p>
+              <div class="hero-actions">
+                <button class="btn btn-dark-pill" onclick="showPage('shop')">Explore the collection <i class="fa-solid fa-arrow-right"></i></button>
+                <button class="text-link" onclick="showPage('about')">Get to know us <i class="fa-solid fa-arrow-up-right-from-square"></i></button>
+              </div>
+              <div class="hero-note"><span class="note-mark"><i class="fa-solid fa-leaf"></i></span><span>Less scrolling. More thoughtful finds.</span></div>
             </div>
-            <div class="footer-bottom">
-                <p>&copy; 2026 ShopHub. Demo storefront concept. Product and checkout interactions are for demonstration.</p>
+            <div class="hero-visual">
+              <div class="hero-photo-main"><img src="images/about-img.jfif" alt="A considered everyday lifestyle setting"></div>
+              <div class="hero-photo-card"><img src="images/led-lamp.jpg" alt="Minimal table lamp"><div><span>THE HOME EDIT</span><strong>Small details, better days.</strong></div></div>
+              <div class="hero-stamp"><span>CURATED</span><strong>FOR<br>REAL LIFE</strong><i class="fa-solid fa-sparkles"></i></div>
+              <div class="hero-index">01 <span> / </span> 04</div>
             </div>
+          </div>
         </div>
-    </footer>
+      </div>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
-    <script>
-        // Product Database
-        const products = [
-            {
-                id: 1,
-                name: "Wireless Headphones",
-                price: 89.99,
-                category: "electronics",
-                rating: "⭐⭐⭐⭐⭐ (128)",
-                image: "images/headphones.jpg",
-                description: "Premium wireless headphones with noise cancellation and 30-hour battery life."
-            },
-            {
-                id: 2,
-                name: "Smart Watch",
-                price: 199.99,
-                category: "electronics",
-                rating: "⭐⭐⭐⭐⭐ (256)",
-                image: "images/smartwatch.png",
-                description: "Feature-rich smartwatch with heart rate monitor and GPS tracking."
-            },
-            {
-                id: 3,
-                name: "Designer Sunglasses",
-                price: 149.99,
-                category: "fashion",
-                rating: "⭐⭐⭐⭐ (94)",
-                image: "images/designerglasses.jpg",
-                description: "UV protection with stylish frame. Perfect for any occasion."
-            },
-            {
-                id: 4,
-                name: "Running Shoes",
-                price: 119.99,
-                category: "sports",
-                rating: "⭐⭐⭐⭐⭐ (187)",
-                image: "images/running-shoes.jpg",
-                description: "Comfortable athletic shoes with advanced cushioning technology."
-            },
-            {
-                id: 5,
-                name: "Home Organizer Set",
-                price: 34.99,
-                category: "home",
-                rating: "⭐⭐⭐⭐ (76)",
-                image: "images/home-organizer.jpg",
-                description: "Beautiful set of storage organizers for your home."
-            },
-            {
-                id: 6,
-                name: "4K Webcam",
-                price: 129.99,
-                category: "electronics",
-                rating: "⭐⭐⭐⭐⭐ (142)",
-                image: "images/webcam.jpg",
-                description: "Crystal clear 4K video for streaming and video calls."
-            },
-            {
-                id: 7,
-                name: "Cotton T-Shirt",
-                price: 24.99,
-                category: "fashion",
-                rating: "⭐⭐⭐⭐ (203)",
-                image: "images/tshirt.jpg",
-                description: "Premium quality cotton t-shirt in various colors."
-            },
-            {
-                id: 8,
-                name: "Yoga Mat",
-                price: 49.99,
-                category: "sports",
-                rating: "⭐⭐⭐⭐⭐ (89)",
-                image: "images/yoga-mat.jpg",
-                description: "Non-slip yoga mat with carrying strap."
-            },
-            {
-                id: 9,
-                name: "LED Lamp",
-                price: 39.99,
-                category: "home",
-                rating: "⭐⭐⭐⭐ (112)",
-                image: "images/led-lamp.jpg",
-                description: "Smart LED lamp with adjustable brightness."
-            },
-            {
-                id: 10,
-                name: "Mechanical Keyboard",
-                price: 159.99,
-                category: "electronics",
-                rating: "⭐⭐⭐⭐⭐ (234)",
-                image: "images/mechanical-keyboard.jpg",
-                description: "Professional gaming keyboard with RGB lighting."
-            },
-            {
-                id: 11,
-                name: "Denim Jeans",
-                price: 79.99,
-                category: "fashion",
-                rating: "⭐⭐⭐⭐ (167)",
-                image: "images/jeans.jpg",
-                description: "Comfortable and stylish denim jeans."
-            },
-            {id:12,name:"Dumbbells Set",price:69.99,category:"sports",rating:"⭐⭐⭐⭐⭐ (98)",image:"images/dumbbells.jpg",description:"A practical home training set for strength sessions and everyday movement."},
-            {id:13,name:"Everyday Canvas Tote",price:32,category:"fashion",rating:"⭐⭐⭐⭐⭐ (64)",image:"images/home-organizer.jpg",description:"A roomy, easy-carry tote for daily errands, work days and weekends."},
-            {id:14,name:"Minimal Ceramic Vase",price:28,category:"home",rating:"⭐⭐⭐⭐⭐ (51)",image:"images/wall.jpg",description:"A sculptural ceramic accent for your space."},
-            {id:15,name:"Classic Travel Backpack",price:74,category:"fashion",rating:"⭐⭐⭐⭐⭐ (83)",image:"images/home-organizer.jpg",description:"A versatile everyday backpack with practical storage."},
-            {id:16,name:"Insulated Water Bottle",price:26,category:"sports",rating:"⭐⭐⭐⭐ (47)",image:"images/yoga-mat.jpg",description:"A reusable bottle for commutes, workouts and days on the go."},
-            {id:17,name:"Desk Table Lamp",price:58,category:"home",rating:"⭐⭐⭐⭐⭐ (39)",image:"images/led-lamp.jpg",description:"A warm glow for reading corners and workspaces."},
-            {id:18,name:"Everyday Camera",price:249,category:"electronics",rating:"⭐⭐⭐⭐⭐ (72)",image:"images/webcam.jpg",description:"A compact camera for trips and creative projects."}
-        ];
+      <section class="promise-strip">
+        <div class="container promise-grid">
+          <div><span class="promise-icon"><i class="fa-solid fa-compass"></i></span><span><strong>Easy to explore</strong><small>Clear categories, simple discovery</small></span></div>
+          <div><span class="promise-icon"><i class="fa-regular fa-gem"></i></span><span><strong>Thoughtfully selected</strong><small>Useful pieces for everyday life</small></span></div>
+          <div><span class="promise-icon"><i class="fa-solid fa-box-open"></i></span><span><strong>Clear order preview</strong><small>See your bag before checkout</small></span></div>
+          <div><span class="promise-icon"><i class="fa-solid fa-truck-fast"></i></span><span><strong>Delivery made clear</strong><small>Free over $75 in this demo</small></span></div>
+        </div>
+      </section>
 
+      <section class="section-pad category-section">
+        <div class="container">
+          <div class="section-heading">
+            <div><div class="eyebrow">BROWSE BY MOOD</div><h2>Find your everyday edit.</h2><p>Start with the things that make your day feel a little more considered.</p></div>
+            <button class="text-link heading-link" onclick="showPage('shop')">View everything <i class="fa-solid fa-arrow-right"></i></button>
+          </div>
+          <div class="category-grid">
+            <button class="category-card category-tech" onclick="goToCategory('electronics')"><img src="images/headphones.jpg" alt="Wireless headphones"><span class="category-number">01 / TECH</span><span class="category-title">Everyday tech</span><span class="category-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span></button>
+            <button class="category-card category-style" onclick="goToCategory('fashion')"><img src="images/designerglasses.jpg" alt="Modern sunglasses"><span class="category-number">02 / STYLE</span><span class="category-title">Wear it well</span><span class="category-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span></button>
+            <button class="category-card category-home" onclick="goToCategory('home')"><img src="images/led-lamp.jpg" alt="Warm table lamp"><span class="category-number">03 / HOME</span><span class="category-title">Make room for calm</span><span class="category-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span></button>
+            <button class="category-card category-active" onclick="goToCategory('sports')"><img src="images/yoga-mat.jpg" alt="Yoga mat"><span class="category-number">04 / MOVE</span><span class="category-title">Made to move</span><span class="category-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span></button>
+          </div>
+        </div>
+      </section>
 
-        let cart = [];
-        let currentModalProduct = null;
+      <section class="section-pad featured-section">
+        <div class="container">
+          <div class="section-heading">
+            <div><div class="eyebrow">THE SHOPHUB SELECTION</div><h2>Pieces worth a closer look.</h2><p>Useful details, considered design and everyday appeal.</p></div>
+            <button class="text-link heading-link" onclick="showPage('shop')">Shop all finds <i class="fa-solid fa-arrow-right"></i></button>
+          </div>
+          <div class="row g-4 product-grid" id="featuredProducts"></div>
+        </div>
+      </section>
 
-        // Initialize
-        document.addEventListener('DOMContentLoaded', function () {
-            displayFeaturedProducts();
-            displayShopProducts();
+      <section class="editorial-band">
+        <div class="container editorial-grid">
+          <div class="editorial-image"><img src="images/home-organizer.jpg" alt="Organized everyday home essentials"></div>
+          <div class="editorial-copy"><div class="eyebrow eyebrow-light">A LITTLE LESS, A LITTLE BETTER</div><h2>Make space for<br><em>the good stuff.</em></h2><p>We bring useful everyday categories together in one simple place — so finding your next favourite feels easy, not overwhelming.</p><button class="btn btn-light-pill" onclick="showPage('about')">Discover our approach <i class="fa-solid fa-arrow-right"></i></button></div>
+        </div>
+      </section>
 
-            // Keep the current page after browser reload.
-            const hashPage = window.location.hash.replace('#', '');
-            const initialPage = document.getElementById(hashPage) &&
-                document.getElementById(hashPage).classList.contains('page-section')
-                ? hashPage
-                : 'home';
+      <section class="section-pad newsletter-section">
+        <div class="container"><div class="newsletter-panel"><div><div class="eyebrow">NOTES FROM SHOPHUB</div><h2>A good find, now and then.</h2><p>Join the list for new edits and product highlights. This demo form does not store email addresses.</p></div><form class="newsletter-form" onsubmit="subscribeNewsletter(event)"><label class="visually-hidden" for="newsletterEmail">Email address</label><input id="newsletterEmail" type="email" placeholder="Your email address" required><button type="submit" aria-label="Join newsletter"><i class="fa-solid fa-arrow-right"></i></button></form></div></div>
+      </section>
+    </section>
 
-            showPage(initialPage, false);
-        });
+    <section id="shop" class="page-section inner-page">
+      <div class="page-hero page-hero-shop"><div class="container"><div class="eyebrow eyebrow-light">THE COMPLETE COLLECTION</div><h1>Find something<br><em>you’ll use every day.</em></h1><p>Explore the full ShopHub edit — from everyday tech to thoughtful home details.</p><div class="page-hero-meta"><span>18 curated finds</span><span>Four everyday categories</span><span>Simple, considered shopping</span></div></div></div>
+      <div class="container section-pad shop-content">
+        <div class="shop-toolbar"><div><div class="eyebrow">YOUR NEXT GOOD FIND</div><h2>Shop the collection</h2><p><span id="productCount">18</span> products in the current view</p></div><button class="filter-reset" onclick="clearFilters()"><i class="fa-solid fa-rotate-left"></i> Clear filters</button></div>
+        <div class="filter-panel">
+          <div class="search-wrap"><i class="fa-solid fa-magnifying-glass"></i><input id="searchInput" type="search" placeholder="Search products, categories..." aria-label="Search products"></div>
+          <select id="categoryFilter" aria-label="Filter by category"><option value="">All categories</option><option value="electronics">Tech & electronics</option><option value="fashion">Style & fashion</option><option value="home">Home & living</option><option value="sports">Active & outdoors</option></select>
+          <select id="sortFilter" aria-label="Sort products"><option value="">Featured order</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option></select>
+        </div>
+        <div class="row g-4 product-grid" id="shopProducts"></div>
+      </div>
+    </section>
 
-        // Page Navigation
-        // updateHash = false is used only when restoring the page after reload.
-        function showPage(pageId, updateHash = true) {
-            const page = document.getElementById(pageId);
+    <section id="about" class="page-section inner-page">
+      <div class="page-hero page-hero-about"><div class="container"><div class="eyebrow eyebrow-light">THE THINKING BEHIND THE STORE</div><h1>Everyday shopping,<br><em>with a little more thought.</em></h1><p>ShopHub is a storefront concept built around a simple belief: useful things should be easy to discover.</p></div></div>
+      <div class="container section-pad about-story">
+        <div class="about-image-large"><img src="images/about-img.jfif" alt="Warm, considered everyday living"></div>
+        <div class="about-story-copy"><div class="eyebrow">OUR POINT OF VIEW</div><h2>Less noise.<br><em>Better finds.</em></h2><p>There is no shortage of things to buy. What can be harder is finding the pieces that make sense for your everyday life.</p><p>ShopHub brings together tech, style, home and active essentials in a clear, approachable collection. The goal is a shopping experience that feels calm, helpful and easy to navigate — from first browse to bag preview.</p><p>We are building this as a front-end ecommerce experience, with the product discovery and shopping journey at its heart.</p><button class="btn btn-dark-pill" onclick="showPage('shop')">Explore the edit <i class="fa-solid fa-arrow-right"></i></button></div>
+      </div>
+      <section class="values-section"><div class="container"><div class="section-heading"><div><div class="eyebrow">WHAT GUIDES THE EDIT</div><h2>Four simple principles.</h2><p>A clearer way to bring the everyday essentials together.</p></div></div><div class="row g-4">
+        <div class="col-md-6 col-lg-3"><article class="value-card"><span>01</span><i class="fa-solid fa-shapes"></i><h3>Useful by design</h3><p>Products are presented around the role they can play in everyday routines.</p></article></div>
+        <div class="col-md-6 col-lg-3"><article class="value-card"><span>02</span><i class="fa-regular fa-eye"></i><h3>Clarity first</h3><p>Readable product details and straightforward categories make browsing easier.</p></article></div>
+        <div class="col-md-6 col-lg-3"><article class="value-card"><span>03</span><i class="fa-solid fa-layer-group"></i><h3>One considered edit</h3><p>Tech, style, home and active essentials sit together in one collection.</p></article></div>
+        <div class="col-md-6 col-lg-3"><article class="value-card"><span>04</span><i class="fa-solid fa-hand-sparkles"></i><h3>Easy experiences</h3><p>From quick views to a clear bag summary, each step is designed to feel simple.</p></article></div>
+      </div></div></section>
+      <section class="about-cta"><div class="container about-cta-inner"><div><div class="eyebrow eyebrow-light">READY WHEN YOU ARE</div><h2>Find your next everyday favourite.</h2></div><button class="btn btn-light-pill" onclick="showPage('shop')">Browse the collection <i class="fa-solid fa-arrow-right"></i></button></div></section>
+    </section>
 
-            if (!page || !page.classList.contains('page-section')) {
-                pageId = 'home';
-            }
+    <section id="contact" class="page-section inner-page">
+      <div class="page-hero page-hero-contact"><div class="container"><div class="eyebrow eyebrow-light">HERE TO MAKE THINGS CLEAR</div><h1>Questions?<br><em>Let’s make it simple.</em></h1><p>Find a quick answer below or try the contact form interaction. This is a front-end demo, so messages are not sent.</p></div></div>
+      <div class="container section-pad contact-layout">
+        <div class="contact-main"><div class="eyebrow">SEND A NOTE</div><h2>How can we help?</h2><p class="section-intro">Use the form to preview the customer support experience. No information is stored or sent to a server.</p>
+          <form class="contact-form" onsubmit="submitContactForm(event)">
+            <div class="form-row"><div class="form-field"><label for="contactName">Your name</label><input id="contactName" name="name" type="text" placeholder="e.g. Alex Morgan" required></div><div class="form-field"><label for="contactEmail">Email address</label><input id="contactEmail" name="email" type="email" placeholder="you@example.com" required></div></div>
+            <div class="form-field"><label for="contactSubject">What is this about?</label><select id="contactSubject" name="subject" required><option value="">Choose a topic</option><option>Product question</option><option>Order and delivery</option><option>Returns and exchanges</option><option>Something else</option></select></div>
+            <div class="form-field"><label for="contactMessage">Your message</label><textarea id="contactMessage" name="message" rows="5" placeholder="Tell us a little more..." required></textarea></div>
+            <button class="btn btn-dark-pill" type="submit">Preview message <i class="fa-solid fa-arrow-right"></i></button>
+          </form>
+          <p class="demo-note"><i class="fa-solid fa-circle-info"></i> Demo notice: this form provides on-screen feedback only. It does not send or save submissions.</p>
+        </div>
+        <aside class="contact-aside"><div class="contact-aside-card"><span class="aside-icon"><i class="fa-regular fa-circle-question"></i></span><h3>Need a quick answer?</h3><p>Our frequently asked questions cover the main steps of this demo storefront.</p><a href="#faq" class="text-link" onclick="document.getElementById('faq').scrollIntoView({behavior:'smooth'})">Browse FAQs <i class="fa-solid fa-arrow-down"></i></a></div><div class="contact-aside-card contact-aside-dark"><span class="aside-icon"><i class="fa-solid fa-bag-shopping"></i></span><h3>Already found something?</h3><p>Explore the collection and add a few favourites to your bag.</p><button class="text-link text-link-light" onclick="showPage('shop')">Go to the shop <i class="fa-solid fa-arrow-right"></i></button></div></aside>
+      </div>
+      <section id="faq" class="faq-section"><div class="container"><div class="section-heading"><div><div class="eyebrow">A FEW USEFUL DETAILS</div><h2>Frequently asked questions.</h2><p>Helpful context about how this storefront demo works.</p></div></div><div class="faq-list">
+        <details><summary>Can I place a real order? <i class="fa-solid fa-plus"></i></summary><p>This is a front-end portfolio demo. You can test the cart and simulated checkout, but no real order is created.</p></details>
+        <details><summary>Will I be charged at checkout? <i class="fa-solid fa-plus"></i></summary><p>No. The checkout is simulated and does not collect payment details or process a transaction.</p></details>
+        <details><summary>Does the contact form send a message? <i class="fa-solid fa-plus"></i></summary><p>No. It displays a demo confirmation in the browser. No message or personal information is transmitted or stored.</p></details>
+        <details><summary>How is delivery calculated? <i class="fa-solid fa-plus"></i></summary><p>For this demo, delivery is $7.95 on orders below $75 and complimentary on orders of $75 or more.</p></details>
+      </div></div></section>
+    </section>
 
-            document.querySelectorAll('.page-section').forEach(section => {
-                section.classList.remove('active');
-            });
+    <section id="cart" class="page-section inner-page">
+      <div class="container section-pad cart-page"><div class="eyebrow">YOUR SELECTED FINDS</div><h1 class="inner-title">Your shopping bag.</h1><p class="section-intro">Review your picks and make any changes before checkout.</p>
+        <div class="row g-4 align-items-start"><div class="col-lg-8"><div class="cart-container" id="cartItems"></div></div><div class="col-lg-4"><aside class="order-summary"><div class="summary-heading"><span>ORDER SUMMARY</span><h2>Your total, at a glance.</h2></div><div class="summary-row"><span>Subtotal</span><strong id="subtotal">$0.00</strong></div><div class="summary-row"><span>Delivery</span><strong id="shipping">$0.00</strong></div><div class="summary-hint">Complimentary delivery on orders of $75 or more.</div><div class="summary-row summary-total"><span>Estimated total</span><strong id="total">$0.00</strong></div><button class="btn btn-dark-pill w-100 mt-3" onclick="goToCheckout()">Continue to checkout <i class="fa-solid fa-arrow-right"></i></button><button class="text-link continue-link" onclick="showPage('shop')">Continue browsing</button><p class="demo-note"><i class="fa-solid fa-circle-info"></i> Demo only — no payment is collected.</p></aside></div></div>
+      </div>
+    </section>
 
-            document.getElementById(pageId).classList.add('active');
-            window.scrollTo(0, 0);
+    <section id="checkout" class="page-section inner-page">
+      <div class="container section-pad checkout-page"><div class="eyebrow">THE FINAL STEP</div><h1 class="inner-title">Checkout preview.</h1><p class="section-intro">A simple demo checkout — no payment details or real transaction required.</p>
+        <div class="row g-4 align-items-start"><div class="col-lg-7"><form class="checkout-form" onsubmit="processCheckout(event)">
+          <div class="checkout-section-title"><span>01</span><div><h2>Delivery details</h2><p>Use sample information to test the form.</p></div></div>
+          <div class="form-row"><div class="form-field"><label for="firstName">First name</label><input id="firstName" name="firstName" autocomplete="given-name" required></div><div class="form-field"><label for="lastName">Last name</label><input id="lastName" name="lastName" autocomplete="family-name" required></div></div>
+          <div class="form-field"><label for="checkoutEmail">Email address</label><input id="checkoutEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+          <div class="form-field"><label for="deliveryAddress">Street address</label><input id="deliveryAddress" name="address" autocomplete="street-address" required></div>
+          <div class="form-row"><div class="form-field"><label for="deliveryCity">City</label><input id="deliveryCity" name="city" autocomplete="address-level2" required></div><div class="form-field"><label for="deliveryPostal">Postal code</label><input id="deliveryPostal" name="postal" autocomplete="postal-code" required></div></div>
+          <div class="checkout-section-title checkout-payment-title"><span>02</span><div><h2>Payment</h2><p>This demo simulates the checkout experience only.</p></div></div>
+          <div class="demo-payment"><span class="payment-icon"><i class="fa-solid fa-shield-halved"></i></span><div><strong>Demo payment simulation</strong><p>No card number, CVV or payment credentials are requested.</p></div><span class="demo-pill">NO CHARGE</span></div>
+          <label class="terms-check"><input id="agreeTerms" type="checkbox" required><span>I understand this is a demo checkout and no real order or payment will be processed.</span></label>
+          <button type="submit" class="btn btn-dark-pill w-100 checkout-submit">Complete demo checkout <i class="fa-solid fa-arrow-right"></i></button>
+        </form></div><div class="col-lg-5"><aside class="order-summary checkout-summary-card"><div class="summary-heading"><span>YOUR BAG</span><h2>Order summary</h2></div><div id="checkoutSummary"></div></aside></div></div>
+      </div>
+    </section>
+  </main>
 
-            if (updateHash) {
-                // A small delay lets links with href="#" finish their default action
-                // before we set the correct page hash.
-                setTimeout(() => {
-                    history.replaceState(null, '', '#' + pageId);
-                }, 0);
-            }
+  <div class="modal fade" id="productModal" tabindex="-1" aria-labelledby="modalProductName" aria-hidden="true"><div class="modal-dialog modal-lg modal-dialog-centered"><div class="modal-content product-modal-content"><div class="modal-header"><span class="eyebrow">A CLOSER LOOK</span><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div><div class="modal-body"><div class="modal-product-image" id="modalProductImage"></div><div class="modal-product-copy"><div class="product-category" id="modalProductCategory"></div><h2 id="modalProductName">Product name</h2><div class="modal-rating" id="modalProductRating"></div><div class="modal-price" id="modalProductPrice"></div><p id="modalProductDescription"></p><div class="quantity-picker"><label for="modalQuantity">Quantity</label><div><button type="button" onclick="decreaseModalQty()" aria-label="Decrease quantity">−</button><input type="number" id="modalQuantity" value="1" min="1" max="20"><button type="button" onclick="increaseModalQty()" aria-label="Increase quantity">+</button></div></div><button class="btn btn-dark-pill w-100" onclick="addToCartFromModal()">Add to bag <i class="fa-solid fa-bag-shopping"></i></button><small class="modal-demo-note">Product details and checkout are part of this storefront demo.</small></div></div></div></div></div>
 
-            if (pageId === 'cart') {
-                displayCart();
-            } else if (pageId === 'checkout') {
-                displayCheckoutSummary();
-            }
-        }
+  <footer class="site-footer"><div class="container"><div class="footer-main"><div class="footer-brand"><a class="brand-lockup footer-brand-lockup" href="#home" onclick="showPage('home')"><img src="images/shophub-mark.svg" alt="" class="brand-mark"><span class="brand-name">shop<span>hub</span><small>THE EVERYDAY STORE</small></span></a><p>A thoughtful edit of useful finds for everyday living. Explore tech, style, home and active essentials in one simple place.</p></div><div class="footer-column"><h3>Explore</h3><a href="#home" onclick="showPage('home')">Home</a><a href="#shop" onclick="showPage('shop')">Shop all</a><a href="#about" onclick="showPage('about')">Our story</a><a href="#contact" onclick="showPage('contact')">Help & contact</a></div><div class="footer-column"><h3>Shop categories</h3><a href="#shop" onclick="goToCategory('electronics')">Tech & electronics</a><a href="#shop" onclick="goToCategory('fashion')">Style & fashion</a><a href="#shop" onclick="goToCategory('home')">Home & living</a><a href="#shop" onclick="goToCategory('sports')">Active & outdoors</a></div><div class="footer-column footer-note"><h3>A note about this site</h3><p>ShopHub is a front-end ecommerce portfolio demo. Cart, forms and checkout are simulated; no orders, messages or payments are processed.</p><button class="footer-help-link" onclick="showPage('contact')">Read the FAQs <i class="fa-solid fa-arrow-right"></i></button></div></div><div class="footer-bottom"><span>© 2026 ShopHub. Thoughtfully put together.</span><span>Designed for everyday discovery.</span></div></div></footer>
+  <div id="toastRegion" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const products = [
+  {
+    "id": 1,
+    "name": "Studio Wireless Headphones",
+    "price": 89.99,
+    "category": "electronics",
+            "image": "images/headphones.jpg",
+    "tag": "THE TECH EDIT",
+    "description": "Immersive everyday listening with a clean silhouette and comfortable over-ear fit."
+  },
+  {
+    "id": 2,
+    "name": "Everyday Smart Watch",
+    "price": 199.99,
+    "category": "electronics",
+            "image": "images/smartwatch.png",
+    "tag": "EVERYDAY ESSENTIAL",
+    "description": "A versatile wearable for daily routines, movement and staying connected."
+  },
+  {
+    "id": 3,
+    "name": "Modern Frame Sunglasses",
+    "price": 149.99,
+    "category": "fashion",
+            "image": "images/designerglasses.jpg",
+    "tag": "STYLE EDIT",
+    "description": "A considered frame with a timeless shape for sunny days and everyday styling."
+  },
+  {
+    "id": 4,
+    "name": "Motion Running Shoes",
+    "price": 119.99,
+    "category": "sports",
+            "image": "images/running-shoes.jpg",
+    "tag": "THE TECH EDIT",
+    "description": "Cushioned everyday trainers designed for comfortable movement."
+  },
+  {
+    "id": 5,
+    "name": "Modular Home Organizer",
+    "price": 34.99,
+    "category": "home",
+            "image": "images/home-organizer.jpg",
+    "tag": "Everyday essential",
+    "description": "A practical storage set that helps keep the small things in their place."
+  },
+  {
+    "id": 6,
+    "name": "4K Streaming Webcam",
+    "price": 129.99,
+    "category": "electronics",
+            "image": "images/webcam.jpg",
+    "tag": "WORK & CREATE",
+    "description": "A compact camera for clearer video calls, streaming and desk setups."
+  },
+  {
+    "id": 7,
+    "name": "Essential Cotton Tee",
+    "price": 24.99,
+    "category": "fashion",
+            "image": "images/tshirt.jpg",
+    "tag": "EASY WEAR",
+    "description": "A versatile cotton staple with an easy fit for everyday rotation."
+  },
+  {
+    "id": 8,
+    "name": "Align Yoga Mat",
+    "price": 49.99,
+    "category": "sports",
+            "image": "images/yoga-mat.jpg",
+    "tag": "MOVE WELL",
+    "description": "A supportive non-slip surface for stretching, yoga and home workouts."
+  },
+  {
+    "id": 9,
+    "name": "Soft Glow Table Lamp",
+    "price": 39.99,
+    "category": "home",
+            "image": "images/led-lamp.jpg",
+    "tag": "HOME EDIT",
+    "description": "A simple lighting accent to bring a warmer feel to your desk or bedside."
+  },
+  {
+    "id": 10,
+    "name": "Mechanical Keyboard",
+    "price": 159.99,
+    "category": "electronics",
+            "image": "images/mechanical-keyboard.jpg",
+    "tag": "DESK EDIT",
+    "description": "A tactile keyboard built for focused work, play and creative sessions."
+  },
+  {
+    "id": 11,
+    "name": "Everyday Denim Jeans",
+    "price": 79.99,
+    "category": "fashion",
+            "image": "images/jeans.jpg",
+    "tag": "STYLE EDIT",
+    "description": "An easy denim essential designed to work across everyday outfits."
+  },
+  {
+    "id": 12,
+    "name": "Home Training Dumbbells",
+    "price": 69.99,
+    "category": "sports",
+            "image": "images/dumbbells.jpg",
+    "tag": "MOVE WELL",
+    "description": "A practical strength-training set for compact home workout routines."
+  },
+  {
+    "id": 13,
+    "name": "Canvas Market Tote",
+    "price": 32,
+    "category": "fashion",
+            "image": "images/product-tote.svg",
+    "tag": "HOME & STYLE EDIT",
+    "description": "A roomy canvas carryall for errands, work days and weekends."
+  },
+  {
+    "id": 14,
+    "name": "Sculptural Ceramic Vase",
+    "price": 28,
+    "category": "home",
+            "image": "images/product-vase.svg",
+    "tag": "HOME & STYLE EDIT",
+    "description": "A softly sculpted decorative accent for shelves, consoles and quiet corners."
+  },
+  {
+    "id": 15,
+    "name": "Classic Travel Backpack",
+    "price": 74,
+    "category": "fashion",
+            "image": "images/product-backpack.svg",
+    "tag": "TRAVEL EDIT",
+    "description": "A clean, practical backpack for commutes, short trips and everyday carry."
+  },
+  {
+    "id": 16,
+    "name": "Insulated Bottle",
+    "price": 26,
+    "category": "sports",
+            "image": "images/product-bottle.svg",
+    "tag": "DAILY ESSENTIAL",
+    "description": "A reusable insulated bottle made for busy days, workouts and commutes."
+  },
+  {
+    "id": 17,
+    "name": "Architect Desk Lamp",
+    "price": 58,
+    "category": "home",
+            "image": "images/product-desk-lamp.svg",
+    "tag": "HOME & STYLE EDIT",
+    "description": "A directional desk light with a clean architectural profile."
+  },
+  {
+    "id": 18,
+    "name": "Compact Digital Camera",
+    "price": 249,
+    "category": "electronics",
+            "image": "images/product-camera.svg",
+    "tag": "CREATIVE EDIT",
+    "description": "A compact everyday camera concept for travel notes and creative moments."
+  }
+];
+    const DELIVERY_FEE = 7.95;
+    const FREE_DELIVERY_THRESHOLD = 75;
+    let cart = loadCart();
+    let currentModalProduct = null;
 
-        // Back/Forward browser buttons and direct hash changes.
-        window.addEventListener('hashchange', function () {
-            const pageId = window.location.hash.replace('#', '');
-            const page = document.getElementById(pageId);
+    function loadCart() {
+      try {
+        const saved = JSON.parse(localStorage.getItem('shophub-cart') || '[]');
+        if (!Array.isArray(saved)) return [];
+        return saved.filter(item => products.some(product => product.id === item.id) && Number.isInteger(item.quantity) && item.quantity > 0)
+          .map(item => { const product = products.find(p => p.id === item.id); return { id: product.id, name: product.name, price: product.price, image: product.image, quantity: Math.min(item.quantity, 99) }; });
+      } catch (error) { return []; }
+    }
+    function saveCart() {
+      try { localStorage.setItem('shophub-cart', JSON.stringify(cart)); } catch (error) { /* Storage may be unavailable in private browsing. */ }
+    }
+    function money(value) { return '$' + Number(value).toFixed(2); }
+    function categoryName(category) { return ({electronics:'Tech & electronics',fashion:'Style & fashion',home:'Home & living',sports:'Active & outdoors'})[category] || category; }
 
-            if (page && page.classList.contains('page-section')) {
-                showPage(pageId, false);
-            }
-        });
+    document.addEventListener('DOMContentLoaded', () => {
+      displayFeaturedProducts();
+      displayShopProducts();
+      updateCartCount();
+      document.getElementById('searchInput').addEventListener('input', applyFilters);
+      document.getElementById('categoryFilter').addEventListener('change', applyFilters);
+      document.getElementById('sortFilter').addEventListener('change', applyFilters);
+      const requested = location.hash.slice(1);
+      showPage(document.getElementById(requested)?.classList.contains('page-section') ? requested : 'home', false);
+    });
 
-        function productCard(product,index){
-            const badge=index===0?'<span class="product-badge">Bestseller</span>':(index===1?'<span class="product-badge product-badge-soft">Staff pick</span>':'');
-            return `<div class="col-6 col-lg-4 product-column"><article class="product-card"><div class="product-image">${badge}<button class="quick-view" onclick="openProductModal(${product.id})" aria-label="Quick view ${product.name}"><i class="far fa-eye"></i></button><img src="${product.image}" alt="${product.name}" loading="lazy" onerror="this.onerror=null;this.src='images/about-img.jfif';"></div><div class="product-info"><div class="product-meta"><span>${product.category}</span><span class="product-rating"><i class="fas fa-star"></i> ${product.rating.replace(/⭐/g,'').trim()}</span></div><div class="product-name">${product.name}</div><div class="product-bottom"><div class="product-price">$ ${product.price.toFixed(2)}</div><button class="add-icon-btn" onclick="addToCart(${product.id})" aria-label="Add ${product.name} to bag"><i class="fas fa-plus"></i></button></div></div></article></div>`;
-        }
-        function displayFeaturedProducts(){document.getElementById('featuredProducts').innerHTML=products.slice(0,6).map(productCard).join('');}
-        function displayShopProducts(filtered=products){
-            const grid=document.getElementById('shopProducts');
-            grid.innerHTML=filtered.length?filtered.map(productCard).join(''):'<div class="col-12"><div class="no-results"><i class="far fa-face-frown"></i><h3>No finds just yet</h3><p>Try another search or clear your filters.</p><button class="btn btn-primary-custom" onclick="clearFilters()">Reset collection</button></div></div>';
-            const count=document.getElementById('productCount');if(count)count.textContent=filtered.length;
-        }
-        function goToCategory(category){showPage('shop');const el=document.getElementById('categoryFilter');if(el){el.value=category;applyFilters();}}
-        function clearFilters(){document.getElementById('searchInput').value='';document.getElementById('categoryFilter').value='';document.getElementById('sortFilter').value='';displayShopProducts(products);}
-        // Product Modal
-        function openProductModal(productId) {
-            currentModalProduct = products.find(p => p.id === productId);
-            document.getElementById('modalProductName').textContent = currentModalProduct.name;
-            document.getElementById('modalProductImage').innerHTML = `
-    <img 
-        src="${currentModalProduct.image}" 
-        alt="${currentModalProduct.name}"
-        onerror="this.src='images/placeholder.jpg'"
-    >
-`;
-            document.getElementById('modalProductRating').textContent = currentModalProduct.rating;
-            document.getElementById('modalProductPrice').textContent = '$' + currentModalProduct.price;
-            document.getElementById('modalProductDescription').textContent = currentModalProduct.description;
-            document.getElementById('modalQuantity').value = 1;
+    function showPage(pageId, updateHash = true) {
+      if (!document.getElementById(pageId)?.classList.contains('page-section')) pageId = 'home';
+      document.querySelectorAll('.page-section').forEach(page => page.classList.toggle('active', page.id === pageId));
+      document.querySelectorAll('.nav-link').forEach(link => link.classList.toggle('active', link.getAttribute('href') === '#' + pageId));
+      if (updateHash && location.hash !== '#' + pageId) history.pushState(null, '', '#' + pageId);
+      window.scrollTo({top:0,behavior:'instant'});
+      const nav = document.getElementById('mainNav');
+      if (nav.classList.contains('show') && window.bootstrap) bootstrap.Collapse.getOrCreateInstance(nav).hide();
+      if (pageId === 'cart') displayCart();
+      if (pageId === 'checkout') displayCheckoutSummary();
+    }
+    window.addEventListener('popstate', () => {
+      const pageId = location.hash.slice(1);
+      showPage(document.getElementById(pageId)?.classList.contains('page-section') ? pageId : 'home', false);
+    });
 
-            new bootstrap.Modal(document.getElementById('productModal')).show();
-        }
+    function productCard(product, index) {
+      const badge = product.tag ? '<span class="product-badge">' + product.tag + '</span>' : '';
+      return '<div class="col-6 col-lg-4 product-column"><article class="product-card"><div class="product-image">' + badge +
+        '<button class="quick-view" type="button" onclick="openProductModal(' + product.id + ')" aria-label="Quick view ' + product.name + '"><i class="fa-regular fa-eye"></i></button>' +
+        '<img src="' + product.image + '" alt="' + product.name + '" loading="lazy"></div><div class="product-info"><div class="product-meta"><span>' + categoryName(product.category) + '</span><span class="product-rating">' + 'SHOPHUB EDIT' + '</span></div>' +
+        '<h3 class="product-name">' + product.name + '</h3><p class="product-description">' + product.description + '</p><div class="product-bottom"><span class="product-price">' + money(product.price) + '</span><button class="add-icon-btn" type="button" onclick="addToCart(' + product.id + ')" aria-label="Add ' + product.name + ' to bag"><i class="fa-solid fa-plus"></i></button></div></div></article></div>';
+    }
+    function displayFeaturedProducts() { document.getElementById('featuredProducts').innerHTML = products.slice(0,6).map(productCard).join(''); }
+    function displayShopProducts(filtered = products) {
+      const grid = document.getElementById('shopProducts');
+      grid.innerHTML = filtered.length ? filtered.map(productCard).join('') : '<div class="col-12"><div class="no-results"><span class="no-results-icon"><i class="fa-regular fa-face-frown"></i></span><h3>No matching finds</h3><p>Try another search or reset your filters to explore the full collection.</p><button class="btn btn-dark-pill" onclick="clearFilters()">Reset filters <i class="fa-solid fa-arrow-rotate-left"></i></button></div></div>';
+      document.getElementById('productCount').textContent = filtered.length;
+    }
+    function goToCategory(category) {
+      showPage('shop');
+      document.getElementById('categoryFilter').value = category;
+      applyFilters();
+    }
+    function clearFilters() {
+      document.getElementById('searchInput').value = '';
+      document.getElementById('categoryFilter').value = '';
+      document.getElementById('sortFilter').value = '';
+      displayShopProducts(products);
+    }
+    function applyFilters() {
+      let filtered = [...products];
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      const category = document.getElementById('categoryFilter').value;
+      const sort = document.getElementById('sortFilter').value;
+      if (query) filtered = filtered.filter(p => (p.name + ' ' + p.category + ' ' + p.description + ' ' + p.tag).toLowerCase().includes(query));
+      if (category) filtered = filtered.filter(p => p.category === category);
+      if (sort === 'price-low') filtered.sort((a,b) => a.price - b.price);
+      if (sort === 'price-high') filtered.sort((a,b) => b.price - a.price);
+      displayShopProducts(filtered);
+    }
 
-        function increaseModalQty() {
-            const input = document.getElementById('modalQuantity');
-            input.value = parseInt(input.value) + 1;
-        }
+    function openProductModal(productId) {
+      currentModalProduct = products.find(p => p.id === productId);
+      if (!currentModalProduct) return;
+      document.getElementById('modalProductName').textContent = currentModalProduct.name;
+      document.getElementById('modalProductImage').innerHTML = '<img src="' + currentModalProduct.image + '" alt="' + currentModalProduct.name + '">';
+      document.getElementById('modalProductCategory').textContent = categoryName(currentModalProduct.category);
+      document.getElementById('modalProductRating').textContent = 'A considered pick from the ShopHub edit';
+      document.getElementById('modalProductPrice').textContent = money(currentModalProduct.price);
+      document.getElementById('modalProductDescription').textContent = currentModalProduct.description;
+      document.getElementById('modalQuantity').value = 1;
+      bootstrap.Modal.getOrCreateInstance(document.getElementById('productModal')).show();
+    }
+    function increaseModalQty() { const input = document.getElementById('modalQuantity'); input.value = Math.min(20, Math.max(1, Number(input.value) || 1) + 1); }
+    function decreaseModalQty() { const input = document.getElementById('modalQuantity'); input.value = Math.max(1, (Number(input.value) || 1) - 1); }
+    function addToCartFromModal() {
+      if (!currentModalProduct) return;
+      const quantity = Math.min(20, Math.max(1, parseInt(document.getElementById('modalQuantity').value, 10) || 1));
+      addToCart(currentModalProduct.id, quantity);
+      bootstrap.Modal.getInstance(document.getElementById('productModal'))?.hide();
+    }
 
-        function decreaseModalQty() {
-            const input = document.getElementById('modalQuantity');
-            if (parseInt(input.value) > 1) {
-                input.value = parseInt(input.value) - 1;
-            }
-        }
-
-        function addToCartFromModal() {
-            const quantity = parseInt(document.getElementById('modalQuantity').value);
-            addToCart(currentModalProduct.id, quantity);
-            bootstrap.Modal.getInstance(document.getElementById('productModal')).hide();
-        }
-
-        // Cart Management
-        function addToCart(productId, quantity = 1) {
-            const product = products.find(p => p.id === productId);
-            const existingItem = cart.find(item => item.id === productId);
-
-            if (existingItem) {
-                existingItem.quantity += quantity;
-            } else {
-                cart.push({
-                    id: productId,
-                    name: product.name,
-                    price: product.price,
-                    quantity: quantity,
-                    image: product.image
-                });
-            }
-
-            updateCartCount();
-            showToast(`${product.name} added to cart!`);
-        }
-
-        function updateCartCount() {
-            const count = cart.reduce((sum, item) => sum + item.quantity, 0);
-            document.getElementById('cartCount').textContent = count;
-        }
-
-        function displayCart() {
-            const cartContainer = document.getElementById('cartItems');
-
-            if (cart.length === 0) {
-                cartContainer.innerHTML = `
-                    <div class="empty-cart">
-                        <div class="empty-cart-icon"><i class="fas fa-shopping-cart"></i></div>
-                        <h3>Your cart is empty</h3>
-                        <p style="color: #999; margin-bottom: 2rem;">Start shopping to add items to your cart</p>
-                        <button class="btn btn-primary-custom" onclick="showPage('shop')">Continue Shopping</button>
-                    </div>
-                `;
-                document.getElementById('subtotal').textContent = '$0.00';
-                document.getElementById('tax').textContent = '$0.00';
-                document.getElementById('total').textContent = '$0.00';
-                return;
-            }
-
-            const html = cart.map(item => `
-                <div class="cart-item">
-                    <div class="cart-item-thumb"><img src="${item.image}" alt="${item.name}" loading="lazy" onerror="this.onerror=null;this.src='images/about-img.jfif';"></div>
-                    <div class="cart-item-info">
-                        <div style="font-weight: 600; margin-bottom: 0.5rem;">${item.name}</div>
-                        <div style="color: #999; font-size: 0.9rem;">$${item.price}</div>
-                    </div>
-                    <div class="qty-control">
-                        <button class="qty-btn" onclick="updateCartQuantity(${item.id}, ${item.quantity - 1})">-</button>
-                        <input type="number" value="${item.quantity}" style="width: 50px; text-align: center; border: 1px solid #ddd; border-radius: 5px;" readonly>
-                        <button class="qty-btn" onclick="updateCartQuantity(${item.id}, ${item.quantity + 1})">+</button>
-                    </div>
-                    <div class="cart-item-total">$${(item.price * item.quantity).toFixed(2)}</div>
-                    <button class="btn btn-sm btn-danger" onclick="removeFromCart(${item.id})">
-                        <i class="fas fa-trash"></i>
-                    </button>
-                </div>
-            `).join('');
-
-            cartContainer.innerHTML = html;
-            updateOrderSummary();
-        }
-
-        function updateCartQuantity(productId, newQuantity) {
-            if (newQuantity <= 0) {
-                removeFromCart(productId);
-                return;
-            }
-
-            const item = cart.find(i => i.id === productId);
-            item.quantity = newQuantity;
-            updateCartCount();
-            displayCart();
-        }
-
-        function removeFromCart(productId) {
-            cart = cart.filter(item => item.id !== productId);
-            updateCartCount();
-            displayCart();
-            showToast('Item removed from cart');
-        }
-
-        function updateOrderSummary() {
-            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
-            const tax = subtotal * 0.08;
-            const total = subtotal + tax;
-
-            document.getElementById('subtotal').textContent = '$' + subtotal.toFixed(2);
-            document.getElementById('tax').textContent = '$' + tax.toFixed(2);
-            document.getElementById('total').textContent = '$' + total.toFixed(2);
-        }
-
-        function displayCheckoutSummary() {
-            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
-            const tax = subtotal * 0.08;
-            const total = subtotal + tax;
-
-            const html = cart.map(item => `
-                <div style="display: flex; justify-content: space-between; margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #eee;">
-                    <div>
-                        <div style="font-weight: 600;">${item.name}</div>
-                        <div style="font-size: 0.9rem; color: #999;">Qty: ${item.quantity}</div>
-                    </div>
-                    <div>$${(item.price * item.quantity).toFixed(2)}</div>
-                </div>
-            `).join('');
-
-            const summary = html + `
-                <div class="summary-row">
-                    <span>Subtotal:</span>
-                    <span>$${subtotal.toFixed(2)}</span>
-                </div>
-                <div class="summary-row">
-                    <span>Tax:</span>
-                    <span>$${tax.toFixed(2)}</span>
-                </div>
-                <div class="summary-row summary-total">
-                    <span>Total:</span>
-                    <span>$${total.toFixed(2)}</span>
-                </div>
-            `;
-
-            document.getElementById('checkoutSummary').innerHTML = summary;
-        }
-
-        // Filter & Search
-        document.addEventListener('DOMContentLoaded', function () {
-            document.getElementById('searchInput')?.addEventListener('input', applyFilters);
-            document.getElementById('categoryFilter')?.addEventListener('change', applyFilters);
-            document.getElementById('sortFilter')?.addEventListener('change', applyFilters);
-        });
-
-        function applyFilters() {
-            let filtered = [...products];
-
-            const search = document.getElementById('searchInput')?.value.toLowerCase() || '';
-            if (search) {
-                filtered = filtered.filter(p => (p.name + ' ' + p.category + ' ' + p.description).toLowerCase().includes(search));
-            }
-
-            const category = document.getElementById('categoryFilter')?.value || '';
-            if (category) {
-                filtered = filtered.filter(p => p.category === category);
-            }
-
-            const sort = document.getElementById('sortFilter')?.value || '';
-            if (sort === 'price-low') {
-                filtered.sort((a, b) => a.price - b.price);
-            } else if (sort === 'price-high') {
-                filtered.sort((a, b) => b.price - a.price);
-            } else if (sort === 'rating') {
-                filtered.sort((a, b) => parseInt(b.rating) - parseInt(a.rating));
-            }
-
-            displayShopProducts(filtered);
-        }
-
-        // Forms
-        function submitContactForm(e) {
-            e.preventDefault();
-            showToast('Message sent successfully! We will contact you soon.');
-            e.target.reset();
-        }
-
-        function processCheckout(e) {
-            e.preventDefault();
-            showToast('Order placed successfully! Thank you for your purchase.');
-            setTimeout(() => {
-                cart = [];
-                updateCartCount();
-                showPage('home');
-            }, 1500);
-        }
-
-        function subscribeNewsletter(e) {
-            e.preventDefault();
-            showToast('Successfully subscribed to our newsletter!');
-            e.target.reset();
-        }
-
-        // Toast Notification
-        function showToast(message) {
-            const toast = document.createElement('div');
-            toast.className = 'toast-message';
-            toast.textContent = message;
-            document.body.appendChild(toast);
-
-            setTimeout(() => {
-                toast.remove();
-            }, 3000);
-        }
-
-        // Initialize cart count
-        updateCartCount();
-
-
-    </script>
+    function addToCart(productId, quantity = 1) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+      const amount = Math.max(1, Math.min(99, Number(quantity) || 1));
+      const existing = cart.find(item => item.id === productId);
+      if (existing) existing.quantity = Math.min(99, existing.quantity + amount);
+      else cart.push({id:product.id,name:product.name,price:product.price,image:product.image,quantity:amount});
+      saveCart(); updateCartCount(); showToast(product.name + ' added to your bag.');
+    }
+    function updateCartCount() {
+      const count = cart.reduce((sum,item) => sum + item.quantity, 0);
+      document.getElementById('cartCount').textContent = count;
+      document.getElementById('cartCount').setAttribute('aria-label', count + ' items in bag');
+    }
+    function getTotals() {
+      const subtotal = cart.reduce((sum,item) => sum + item.price * item.quantity, 0);
+      const shipping = subtotal === 0 || subtotal >= FREE_DELIVERY_THRESHOLD ? 0 : DELIVERY_FEE;
+      return {subtotal,shipping,total:subtotal + shipping};
+    }
+    function displayCart() {
+      const container = document.getElementById('cartItems');
+      if (!cart.length) {
+        container.innerHTML = '<div class="empty-cart"><span class="empty-cart-icon"><i class="fa-solid fa-bag-shopping"></i></span><h2>Your bag is taking a little break.</h2><p>Explore the collection and add something you love.</p><button class="btn btn-dark-pill" onclick="showPage(\'shop\')">Explore the shop <i class="fa-solid fa-arrow-right"></i></button></div>';
+      } else {
+        container.innerHTML = '<div class="cart-list">' + cart.map(item => '<article class="cart-item"><div class="cart-item-thumb"><img src="' + item.image + '" alt="' + item.name + '"></div><div class="cart-item-info"><span class="product-category">' + categoryName(products.find(p=>p.id===item.id)?.category) + '</span><h3>' + item.name + '</h3><strong>' + money(item.price) + '</strong><button class="remove-item" onclick="removeFromCart(' + item.id + ')">Remove</button></div><div class="cart-item-controls"><div class="quantity-stepper"><button onclick="updateCartQuantity(' + item.id + ',' + (item.quantity-1) + ')" aria-label="Decrease quantity">−</button><span>' + item.quantity + '</span><button onclick="updateCartQuantity(' + item.id + ',' + (item.quantity+1) + ')" aria-label="Increase quantity">+</button></div><strong class="cart-line-total">' + money(item.price * item.quantity) + '</strong></div></article>').join('') + '</div>';
+      }
+      updateOrderSummary();
+    }
+    function updateCartQuantity(productId, quantity) {
+      if (quantity <= 0) return removeFromCart(productId);
+      const item = cart.find(entry => entry.id === productId);
+      if (!item) return;
+      item.quantity = Math.min(99, quantity);
+      saveCart(); updateCartCount(); displayCart();
+    }
+    function removeFromCart(productId) {
+      cart = cart.filter(item => item.id !== productId);
+      saveCart(); updateCartCount(); displayCart(); showToast('Item removed from your bag.');
+    }
+    function updateOrderSummary() {
+      const totals = getTotals();
+      document.getElementById('subtotal').textContent = money(totals.subtotal);
+      document.getElementById('shipping').textContent = totals.shipping ? money(totals.shipping) : (totals.subtotal ? 'Complimentary' : '$0.00');
+      document.getElementById('total').textContent = money(totals.total);
+    }
+    function displayCheckoutSummary() {
+      const target = document.getElementById('checkoutSummary');
+      const totals = getTotals();
+      if (!cart.length) {
+        target.innerHTML = '<p class="summary-empty">Your bag is empty. <button class="text-link" onclick="showPage(\'shop\')">Explore the shop</button></p>';
+      } else {
+        target.innerHTML = cart.map(item => '<div class="checkout-summary-item"><div class="checkout-summary-thumb"><img src="' + item.image + '" alt=""></div><div><strong>' + item.name + '</strong><small>Qty ' + item.quantity + '</small></div><b>' + money(item.price * item.quantity) + '</b></div>').join('') +
+          '<div class="summary-row"><span>Subtotal</span><strong>' + money(totals.subtotal) + '</strong></div><div class="summary-row"><span>Delivery</span><strong>' + (totals.shipping ? money(totals.shipping) : 'Complimentary') + '</strong></div><div class="summary-row summary-total"><span>Estimated total</span><strong>' + money(totals.total) + '</strong></div>';
+      }
+    }
+    function goToCheckout() {
+      if (!cart.length) { showToast('Your bag is empty. Add a find before checkout.'); return; }
+      showPage('checkout');
+    }
+    function submitContactForm(event) {
+      event.preventDefault();
+      showToast('Demo interaction complete. No message was sent or stored.');
+      event.target.reset();
+    }
+    function processCheckout(event) {
+      event.preventDefault();
+      if (!cart.length) { showToast('Your bag is empty. Add a find before checkout.'); showPage('shop'); return; }
+      showToast('Demo checkout complete. No order or payment was processed.');
+      cart = []; saveCart(); updateCartCount(); event.target.reset();
+      setTimeout(() => showPage('home'), 900);
+    }
+    function subscribeNewsletter(event) {
+      event.preventDefault();
+      showToast('Thanks for your interest. This demo does not store email addresses.');
+      event.target.reset();
+    }
+    function showToast(message) {
+      const region = document.getElementById('toastRegion');
+      const toast = document.createElement('div');
+      toast.className = 'toast-message';
+      toast.innerHTML = '<i class="fa-solid fa-circle-check"></i><span></span>';
+      toast.querySelector('span').textContent = message;
+      region.appendChild(toast);
+      requestAnimationFrame(() => toast.classList.add('is-visible'));
+      setTimeout(() => { toast.classList.remove('is-visible'); setTimeout(() => toast.remove(), 250); }, 3600);
+    }
+  </script>
 </body>
-
 </html>

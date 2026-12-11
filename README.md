@@ -1,69 +1,51 @@
-# ShopHub — Ecommerce Frontend
+# ShopHub — Curated Ecommerce Storefront
 
-> **[View Live Demo](https://tayyabswati051-art.github.io/Ecommerce/)** · [Source Code](https://github.com/tayyabswati051-art/Ecommerce)
+**Live demo:** https://tayyabswati051-art.github.io/Ecommerce/  
+**Repository:** https://github.com/tayyabswati051-art/Ecommerce
 
-A responsive, multi-section ecommerce storefront built with HTML, CSS, Bootstrap and vanilla JavaScript. The project demonstrates a customer-facing online shopping experience with a product catalogue, filtering, cart interactions and a simulated checkout flow.
+ShopHub is a responsive, multi-view ecommerce storefront concept focused on everyday tech, style, home and active essentials. It is built as a polished front-end portfolio project with product discovery, filtering, quick views, a persistent demo cart and a simulated checkout journey.
 
-## Features
+## Experience highlights
+- Editorial-style homepage with category discovery, featured products and a brand story.
+- Dedicated Shop view with search, category filters, sorting and responsive product cards.
+- Expanded About page with brand point of view, principles and collection CTA.
+- Contact and FAQ experience with clear demo-only form behaviour.
+- Shopping bag with quantity controls, remove actions, local browser persistence and delivery calculation.
+- Checkout preview that deliberately does not request card details or process payments.
+- Responsive layouts, accessible labels, keyboard-friendly controls and reduced-motion support.
+- Product photography and custom local SVG product artwork stored in `images/`.
 
-- Responsive navigation with Home, Shop, About, Contact and Cart sections
-- Hero section, store highlights, featured products and newsletter form
-- Product catalogue with product cards and detail interactions
-- Product search, category filtering and sorting by price or rating
-- Shopping cart with quantity controls and order summary
-- Checkout form with a simulated order confirmation
-- Contact and newsletter forms with client-side feedback messages
-- Product and supporting imagery stored in the `images/` directory
-
-## Tech stack
-
+## Built with
 - HTML5
 - CSS3
-- JavaScript (vanilla, embedded in `index.html`)
+- Vanilla JavaScript
 - Bootstrap 5.3
-- Font Awesome 6.4
-- AOS library (included in the page)
-
-## Project structure
-
-```text
-Ecommerce/
-├── images/
-│   ├── about-img.jfif
-│   ├── product and category images
-│   └── shipping, payment, returns and support icons
-├── index.html
-└── styles.css
-```
+- Font Awesome 6.5
+- Google Fonts (Manrope and DM Sans)
 
 ## Run locally
+1. Clone this repository.
+2. Open `index.html` in a modern browser, or use VS Code Live Server.
+3. No package installation or build step is required.
 
-No package installation, build step, backend or database is required.
+The page loads Bootstrap, Font Awesome and Google Fonts from CDNs, so an internet connection is needed for those external assets.
 
-1. Clone or download this repository.
-2. Open `index.html` in a modern web browser.
-3. For a local development server, open the project folder in VS Code and use a static server such as Live Server.
+## Demo boundaries
+This is a front-end portfolio demonstration, not a production commerce platform:
+- Product catalogue data is defined in the page source.
+- Cart persistence uses the browser's local storage.
+- Contact and newsletter forms show local demo feedback only; they do not send or store submissions.
+- Checkout is simulated. No payment credentials are requested, no charge is made and no real order is created.
+- There is no backend, database, authentication, inventory service or payment gateway.
 
-An internet connection is required for the Bootstrap, Font Awesome and AOS CDN assets.
+Do not enter real payment details or sensitive personal information.
 
-## Demo limitations
-
-This is a frontend demonstration, not a production ecommerce system:
-
-- Products are defined in the frontend code.
-- Cart and form interactions run in the browser; there is no server-side order processing.
-- Checkout displays a demo confirmation only. No real payment is collected.
-- Contact and newsletter forms show client-side success messages; they do not send or store submissions.
-- There is no user authentication, backend API or database.
-
-Do not enter real payment details or sensitive customer information.
-
-## Customization
-
-- Update product information and page content in `index.html`.
-- Change layout, colors and responsive styling in `styles.css`.
-- Replace or add images in `images/`, keeping the referenced file paths in `index.html` in sync.
-
-## License
-
-No license file is currently included. Contact the repository owner before reusing this project beyond personal review or learning.
+## Project structure
+```
+Ecommerce/
+├── .github/workflows/
+├── images/              # Product, brand and supporting imagery
+├── index.html           # Storefront markup and demo interactions
+├── styles.css           # Responsive design system and page styling
+└── README.md
+```
