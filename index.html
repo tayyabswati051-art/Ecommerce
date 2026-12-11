@@ -195,7 +195,7 @@
     "price": 89.99,
     "category": "electronics",
             "image": "images/headphones.jpg",
-    "tag": "Bestseller",
+    "tag": "THE TECH EDIT",
     "description": "Immersive everyday listening with a clean silhouette and comfortable over-ear fit."
   },
   {
@@ -204,7 +204,7 @@
     "price": 199.99,
     "category": "electronics",
             "image": "images/smartwatch.png",
-    "tag": "Popular",
+    "tag": "EVERYDAY ESSENTIAL",
     "description": "A versatile wearable for daily routines, movement and staying connected."
   },
   {
@@ -213,7 +213,7 @@
     "price": 149.99,
     "category": "fashion",
             "image": "images/designerglasses.jpg",
-    "tag": "Editor's pick",
+    "tag": "STYLE EDIT",
     "description": "A considered frame with a timeless shape for sunny days and everyday styling."
   },
   {
@@ -222,7 +222,7 @@
     "price": 119.99,
     "category": "sports",
             "image": "images/running-shoes.jpg",
-    "tag": "Bestseller",
+    "tag": "THE TECH EDIT",
     "description": "Cushioned everyday trainers designed for comfortable movement."
   },
   {
@@ -240,7 +240,7 @@
     "price": 129.99,
     "category": "electronics",
             "image": "images/webcam.jpg",
-    "tag": "Work & create",
+    "tag": "WORK & CREATE",
     "description": "A compact camera for clearer video calls, streaming and desk setups."
   },
   {
@@ -249,7 +249,7 @@
     "price": 24.99,
     "category": "fashion",
             "image": "images/tshirt.jpg",
-    "tag": "Easy wear",
+    "tag": "EASY WEAR",
     "description": "A versatile cotton staple with an easy fit for everyday rotation."
   },
   {
@@ -258,7 +258,7 @@
     "price": 49.99,
     "category": "sports",
             "image": "images/yoga-mat.jpg",
-    "tag": "Move well",
+    "tag": "MOVE WELL",
     "description": "A supportive non-slip surface for stretching, yoga and home workouts."
   },
   {
@@ -267,7 +267,7 @@
     "price": 39.99,
     "category": "home",
             "image": "images/led-lamp.jpg",
-    "tag": "Home favourite",
+    "tag": "HOME EDIT",
     "description": "A simple lighting accent to bring a warmer feel to your desk or bedside."
   },
   {
@@ -276,7 +276,7 @@
     "price": 159.99,
     "category": "electronics",
             "image": "images/mechanical-keyboard.jpg",
-    "tag": "Desk upgrade",
+    "tag": "DESK EDIT",
     "description": "A tactile keyboard built for focused work, play and creative sessions."
   },
   {
@@ -285,7 +285,7 @@
     "price": 79.99,
     "category": "fashion",
             "image": "images/jeans.jpg",
-    "tag": "Wardrobe staple",
+    "tag": "STYLE EDIT",
     "description": "An easy denim essential designed to work across everyday outfits."
   },
   {
@@ -294,7 +294,7 @@
     "price": 69.99,
     "category": "sports",
             "image": "images/dumbbells.jpg",
-    "tag": "Move well",
+    "tag": "MOVE WELL",
     "description": "A practical strength-training set for compact home workout routines."
   },
   {
@@ -303,7 +303,7 @@
     "price": 32,
     "category": "fashion",
             "image": "images/product-tote.svg",
-    "tag": "New arrival",
+    "tag": "HOME & STYLE EDIT",
     "description": "A roomy canvas carryall for errands, work days and weekends."
   },
   {
@@ -312,7 +312,7 @@
     "price": 28,
     "category": "home",
             "image": "images/product-vase.svg",
-    "tag": "New arrival",
+    "tag": "HOME & STYLE EDIT",
     "description": "A softly sculpted decorative accent for shelves, consoles and quiet corners."
   },
   {
@@ -321,7 +321,7 @@
     "price": 74,
     "category": "fashion",
             "image": "images/product-backpack.svg",
-    "tag": "Travel edit",
+    "tag": "TRAVEL EDIT",
     "description": "A clean, practical backpack for commutes, short trips and everyday carry."
   },
   {
@@ -330,7 +330,7 @@
     "price": 26,
     "category": "sports",
             "image": "images/product-bottle.svg",
-    "tag": "Daily essential",
+    "tag": "DAILY ESSENTIAL",
     "description": "A reusable insulated bottle made for busy days, workouts and commutes."
   },
   {
@@ -339,7 +339,7 @@
     "price": 58,
     "category": "home",
             "image": "images/product-desk-lamp.svg",
-    "tag": "New arrival",
+    "tag": "HOME & STYLE EDIT",
     "description": "A directional desk light with a clean architectural profile."
   },
   {
@@ -348,7 +348,7 @@
     "price": 249,
     "category": "electronics",
             "image": "images/product-camera.svg",
-    "tag": "Creative pick",
+    "tag": "CREATIVE EDIT",
     "description": "A compact everyday camera concept for travel notes and creative moments."
   }
 ];
@@ -402,7 +402,7 @@
       const badge = product.tag ? '<span class="product-badge">' + product.tag + '</span>' : '';
       return '<div class="col-6 col-lg-4 product-column"><article class="product-card"><div class="product-image">' + badge +
         '<button class="quick-view" type="button" onclick="openProductModal(' + product.id + ')" aria-label="Quick view ' + product.name + '"><i class="fa-regular fa-eye"></i></button>' +
-        '<img src="' + product.image + '" alt="' + product.name + '" loading="lazy"></div><div class="product-info"><div class="product-meta"><span>' + categoryName(product.category) + '</span><span class="product-rating">' + stars(product.rating) + '</span></div>' +
+        '<img src="' + product.image + '" alt="' + product.name + '" loading="lazy"></div><div class="product-info"><div class="product-meta"><span>' + categoryName(product.category) + '</span><span class="product-tagline">' + 'SHOPHUB EDIT' + '</span></div>' +
         '<h3 class="product-name">' + product.name + '</h3><p class="product-description">' + product.description + '</p><div class="product-bottom"><span class="product-price">' + money(product.price) + '</span><button class="add-icon-btn" type="button" onclick="addToCart(' + product.id + ')" aria-label="Add ' + product.name + ' to bag"><i class="fa-solid fa-plus"></i></button></div></div></article></div>';
     }
     function displayFeaturedProducts() { document.getElementById('featuredProducts').innerHTML = products.slice(0,6).map(productCard).join(''); }
