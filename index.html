@@ -693,7 +693,7 @@
         function displayFeaturedProducts(){document.getElementById('featuredProducts').innerHTML=products.slice(0,6).map(productCard).join('');}
         function displayShopProducts(filtered=products){
             const grid=document.getElementById('shopProducts');
-            grid.innerHTML=filtered.length?filtered.map(productCard).join():'<div class="col-12"><div class="no-results"><i class="far fa-face-frown"></i><h3>No finds just yet</h3><p>Try another search or clear your filters.</p><button class="btn btn-primary-custom" onclick="clearFilters()">Reset collection</button></div></div>';
+            grid.innerHTML=filtered.length?filtered.map(productCard).join(''):'<div class="col-12"><div class="no-results"><i class="far fa-face-frown"></i><h3>No finds just yet</h3><p>Try another search or clear your filters.</p><button class="btn btn-primary-custom" onclick="clearFilters()">Reset collection</button></div></div>';
             const count=document.getElementById('productCount');if(count)count.textContent=filtered.length;
         }
         function goToCategory(category){showPage('shop');const el=document.getElementById('categoryFilter');if(el){el.value=category;applyFilters();}}
